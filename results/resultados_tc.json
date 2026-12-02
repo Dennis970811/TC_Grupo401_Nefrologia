@@ -1,0 +1,1720 @@
+{
+  "meta": {
+    "titulo": "SAD-ERC: Sistema de Apoyo a la Decisión para ERC",
+    "version": "1.0.0",
+    "semilla": 42,
+    "fecha_ejecucion": "2026-12-02 14:22:10",
+    "tiempo_total_s": 325.62707560000126
+  },
+  "dataset": {
+    "n_pacientes": 400,
+    "n_variables": 24,
+    "n_ckd": 250,
+    "n_no_ckd": 150,
+    "pct_ckd": 0.625,
+    "duplicados": 0,
+    "celdas_faltantes": 1012,
+    "pct_celdas_faltantes": 0.1012,
+    "variables_con_faltantes": 24,
+    "faltantes_por_variable": {
+      "rbc": {
+        "n": 152,
+        "pct": 0.38
+      },
+      "rbcc": {
+        "n": 131,
+        "pct": 0.3275
+      },
+      "wbcc": {
+        "n": 106,
+        "pct": 0.265
+      },
+      "pot": {
+        "n": 88,
+        "pct": 0.22
+      },
+      "sod": {
+        "n": 87,
+        "pct": 0.2175
+      },
+      "pcv": {
+        "n": 71,
+        "pct": 0.1775
+      },
+      "pc": {
+        "n": 65,
+        "pct": 0.1625
+      },
+      "hemo": {
+        "n": 52,
+        "pct": 0.13
+      },
+      "su": {
+        "n": 49,
+        "pct": 0.1225
+      },
+      "sg": {
+        "n": 47,
+        "pct": 0.1175
+      },
+      "al": {
+        "n": 46,
+        "pct": 0.115
+      },
+      "bgr": {
+        "n": 44,
+        "pct": 0.11
+      },
+      "bu": {
+        "n": 19,
+        "pct": 0.0475
+      },
+      "sc": {
+        "n": 17,
+        "pct": 0.0425
+      },
+      "bp": {
+        "n": 12,
+        "pct": 0.03
+      },
+      "age": {
+        "n": 9,
+        "pct": 0.0225
+      },
+      "pcc": {
+        "n": 4,
+        "pct": 0.01
+      },
+      "ba": {
+        "n": 4,
+        "pct": 0.01
+      },
+      "htn": {
+        "n": 2,
+        "pct": 0.005
+      },
+      "dm": {
+        "n": 2,
+        "pct": 0.005
+      },
+      "cad": {
+        "n": 2,
+        "pct": 0.005
+      },
+      "appet": {
+        "n": 1,
+        "pct": 0.0025
+      },
+      "pe": {
+        "n": 1,
+        "pct": 0.0025
+      },
+      "ane": {
+        "n": 1,
+        "pct": 0.0025
+      }
+    },
+    "resumen_numerico": {
+      "age": {
+        "min": 2.0,
+        "max": 90.0,
+        "media": 51.48337595907928,
+        "mediana": 55.0,
+        "std": 17.16971408926224
+      },
+      "bp": {
+        "min": 50.0,
+        "max": 180.0,
+        "media": 76.46907216494846,
+        "mediana": 80.0,
+        "std": 13.68363749352526
+      },
+      "bgr": {
+        "min": 22.0,
+        "max": 490.0,
+        "media": 148.0365168539326,
+        "mediana": 121.0,
+        "std": 79.28171423511773
+      },
+      "bu": {
+        "min": 1.5,
+        "max": 391.0,
+        "media": 57.425721784776904,
+        "mediana": 42.0,
+        "std": 50.50300584922251
+      },
+      "sc": {
+        "min": 0.4,
+        "max": 76.0,
+        "media": 3.072454308093995,
+        "mediana": 1.3,
+        "std": 5.741126066859788
+      },
+      "sod": {
+        "min": 4.5,
+        "max": 163.0,
+        "media": 137.52875399361022,
+        "mediana": 138.0,
+        "std": 10.40875205179878
+      },
+      "pot": {
+        "min": 2.5,
+        "max": 47.0,
+        "media": 4.62724358974359,
+        "mediana": 4.4,
+        "std": 3.193904176556695
+      },
+      "hemo": {
+        "min": 3.1,
+        "max": 17.8,
+        "media": 12.526436781609195,
+        "mediana": 12.649999999999999,
+        "std": 2.9125866088267642
+      },
+      "pcv": {
+        "min": 9.0,
+        "max": 54.0,
+        "media": 38.88449848024316,
+        "mediana": 40.0,
+        "std": 8.990104814740937
+      },
+      "wbcc": {
+        "min": 2200.0,
+        "max": 26400.0,
+        "media": 8406.122448979591,
+        "mediana": 8000.0,
+        "std": 2944.4741904103385
+      },
+      "rbcc": {
+        "min": 2.1,
+        "max": 8.0,
+        "media": 4.707434944237917,
+        "mediana": 4.8,
+        "std": 1.0253232655721793
+      }
+    }
+  },
+  "particion": {
+    "n_train": 320,
+    "n_test": 80,
+    "n_ckd_train": 200,
+    "n_ckd_test": 50
+  },
+  "modelos_base": {
+    "Regresión logística": {
+      "cv": {
+        "accuracy": {
+          "media": 0.9739583333333334,
+          "std": 0.02185018433687816,
+          "min": 0.9375,
+          "max": 1.0
+        },
+        "precision": {
+          "media": 0.9982905982905983,
+          "std": 0.006395995532946912,
+          "min": 0.9743589743589743,
+          "max": 1.0
+        },
+        "recall": {
+          "media": 0.9599999999999999,
+          "std": 0.03391164991562633,
+          "min": 0.9,
+          "max": 1.0
+        },
+        "f1": {
+          "media": 0.9784616745309617,
+          "std": 0.018285738103478798,
+          "min": 0.9473684210526315,
+          "max": 1.0
+        },
+        "f1_macro": {
+          "media": 0.9727524920812534,
+          "std": 0.02272237129756141,
+          "min": 0.9352226720647774,
+          "max": 1.0
+        },
+        "roc_auc": {
+          "media": 0.9994444444444445,
+          "std": 0.0011326046132152867,
+          "min": 0.9958333333333333,
+          "max": 1.0
+        },
+        "average_precision": {
+          "media": 0.9996786682152536,
+          "std": 0.0006542206986183087,
+          "min": 0.9975900116144019,
+          "max": 1.0
+        },
+        "brier": {
+          "media": 0.017133427204681907,
+          "std": 0.012226547644531818,
+          "min": 0.0036445424284413863,
+          "max": 0.04210089139448772
+        },
+        "fit_time_mean": 0.01725138028462728,
+        "n_pliegues": 15
+      },
+      "holdout": {
+        "threshold": 0.5,
+        "accuracy": 0.9625,
+        "precision": 1.0,
+        "recall": 0.94,
+        "f1": 0.9690721649484536,
+        "precision_macro": 0.9545454545454546,
+        "recall_macro": 0.97,
+        "f1_macro": 0.9607265586647029,
+        "roc_auc": 0.9993333333333333,
+        "average_precision": 0.9996078431372549,
+        "brier": 0.025795778339125434,
+        "log_loss": 0.07724843547897774,
+        "matriz": {
+          "tn": 30,
+          "fp": 0,
+          "fn": 3,
+          "tp": 47,
+          "filas_reales": [
+            [
+              30,
+              0
+            ],
+            [
+              3,
+              47
+            ]
+          ]
+        },
+        "n": 80,
+        "reporte_por_clase": {
+          "No ERC": {
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1-score": 0.9523809523809523,
+            "support": 30.0
+          },
+          "ERC": {
+            "precision": 1.0,
+            "recall": 0.94,
+            "f1-score": 0.9690721649484536,
+            "support": 50.0
+          },
+          "accuracy": 0.9625,
+          "macro avg": {
+            "precision": 0.9545454545454546,
+            "recall": 0.97,
+            "f1-score": 0.9607265586647029,
+            "support": 80.0
+          },
+          "weighted avg": {
+            "precision": 0.965909090909091,
+            "recall": 0.9625,
+            "f1-score": 0.9628129602356406,
+            "support": 80.0
+          }
+        },
+        "tiempo_ajuste_s": 0.01761629999964498
+      }
+    },
+    "SVM (RBF)": {
+      "cv": {
+        "accuracy": {
+          "media": 0.9875,
+          "std": 0.02072890493972125,
+          "min": 0.9375,
+          "max": 1.0
+        },
+        "precision": {
+          "media": 0.9830110520978361,
+          "std": 0.03083825917342281,
+          "min": 0.9090909090909091,
+          "max": 1.0
+        },
+        "recall": {
+          "media": 0.9983333333333333,
+          "std": 0.00623609564462324,
+          "min": 0.975,
+          "max": 1.0
+        },
+        "f1": {
+          "media": 0.9903391925929331,
+          "std": 0.015902019379551945,
+          "min": 0.9523809523809523,
+          "max": 1.0
+        },
+        "f1_macro": {
+          "media": 0.9863053568547197,
+          "std": 0.02284060634090836,
+          "min": 0.9307359307359306,
+          "max": 1.0
+        },
+        "roc_auc": {
+          "media": 0.9990972222222222,
+          "std": 0.0021805997872371566,
+          "min": 0.9916666666666667,
+          "max": 1.0
+        },
+        "average_precision": {
+          "media": 0.9994736614240562,
+          "std": 0.0012674861128295902,
+          "min": 0.9951711792899063,
+          "max": 1.0
+        },
+        "brier": {
+          "media": 0.01120572152640328,
+          "std": 0.01243779295903988,
+          "min": 0.0019446639752513121,
+          "max": 0.045595805938568795
+        },
+        "fit_time_mean": 0.03827023506164551,
+        "n_pliegues": 15
+      },
+      "holdout": {
+        "threshold": 0.5,
+        "accuracy": 0.975,
+        "precision": 1.0,
+        "recall": 0.96,
+        "f1": 0.9795918367346939,
+        "precision_macro": 0.96875,
+        "recall_macro": 0.98,
+        "f1_macro": 0.9736668861092824,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "brier": 0.00894444258779271,
+        "log_loss": 0.03250887873235664,
+        "matriz": {
+          "tn": 30,
+          "fp": 0,
+          "fn": 2,
+          "tp": 48,
+          "filas_reales": [
+            [
+              30,
+              0
+            ],
+            [
+              2,
+              48
+            ]
+          ]
+        },
+        "n": 80,
+        "reporte_por_clase": {
+          "No ERC": {
+            "precision": 0.9375,
+            "recall": 1.0,
+            "f1-score": 0.967741935483871,
+            "support": 30.0
+          },
+          "ERC": {
+            "precision": 1.0,
+            "recall": 0.96,
+            "f1-score": 0.9795918367346939,
+            "support": 50.0
+          },
+          "accuracy": 0.975,
+          "macro avg": {
+            "precision": 0.96875,
+            "recall": 0.98,
+            "f1-score": 0.9736668861092824,
+            "support": 80.0
+          },
+          "weighted avg": {
+            "precision": 0.9765625,
+            "recall": 0.975,
+            "f1-score": 0.9751481237656353,
+            "support": 80.0
+          }
+        },
+        "tiempo_ajuste_s": 0.03739759999734815
+      }
+    },
+    "Random Forest": {
+      "cv": {
+        "accuracy": {
+          "media": 0.990625,
+          "std": 0.012499999999999999,
+          "min": 0.96875,
+          "max": 1.0
+        },
+        "precision": {
+          "media": 0.9871060782036393,
+          "std": 0.01722595153790083,
+          "min": 0.9523809523809523,
+          "max": 1.0
+        },
+        "recall": {
+          "media": 0.9983333333333333,
+          "std": 0.006236095644623241,
+          "min": 0.975,
+          "max": 1.0
+        },
+        "f1": {
+          "media": 0.992612165010539,
+          "std": 0.009843149152569636,
+          "min": 0.975,
+          "max": 1.0
+        },
+        "f1_macro": {
+          "media": 0.9898909833172749,
+          "std": 0.013488607110220586,
+          "min": 0.9660657476139979,
+          "max": 1.0
+        },
+        "roc_auc": {
+          "media": 0.9990972222222221,
+          "std": 0.0015621141498891491,
+          "min": 0.9947916666666667,
+          "max": 1.0
+        },
+        "average_precision": {
+          "media": 0.9994586585149807,
+          "std": 0.0009473576623001345,
+          "min": 0.9967906478488957,
+          "max": 1.0000000000000002
+        },
+        "brier": {
+          "media": 0.012450855047395524,
+          "std": 0.0058540856985818054,
+          "min": 0.005546405612806796,
+          "max": 0.023844442201723683
+        },
+        "fit_time_mean": 0.7455377101898193,
+        "n_pliegues": 15
+      },
+      "holdout": {
+        "threshold": 0.5,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "brier": 0.010573454190526152,
+        "log_loss": 0.056258137062483615,
+        "matriz": {
+          "tn": 30,
+          "fp": 0,
+          "fn": 0,
+          "tp": 50,
+          "filas_reales": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ]
+        },
+        "n": 80,
+        "reporte_por_clase": {
+          "No ERC": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 30.0
+          },
+          "ERC": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 50.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 80.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 80.0
+          }
+        },
+        "tiempo_ajuste_s": 1.0302896999928635
+      }
+    }
+  },
+  "mejor_modelo_base": "Random Forest",
+  "ga": {
+    "variables": [
+      "bgr",
+      "hemo",
+      "sg",
+      "htn",
+      "dm",
+      "appet",
+      "ane"
+    ],
+    "n_variables": 7,
+    "mejor_aptitud": 0.9985416666666667,
+    "mejor_f1_cv": 1.0,
+    "historial": [
+      {
+        "generacion": 0,
+        "mejor_fitness": 0.992770061728395,
+        "fitness_medio": 0.9735685975447982,
+        "mejor_n_variables": 11,
+        "diversidad": 0.48641304347826086,
+        "evaluaciones_acumuladas": 24
+      },
+      {
+        "generacion": 1,
+        "mejor_fitness": 0.992770061728395,
+        "fitness_medio": 0.9842431735237273,
+        "mejor_n_variables": 11,
+        "diversidad": 0.4713164251207729,
+        "evaluaciones_acumuladas": 44
+      },
+      {
+        "generacion": 2,
+        "mejor_fitness": 0.996875,
+        "fitness_medio": 0.9880431429544667,
+        "mejor_n_variables": 15,
+        "diversidad": 0.40972222222222227,
+        "evaluaciones_acumuladas": 64
+      },
+      {
+        "generacion": 3,
+        "mejor_fitness": 0.996875,
+        "fitness_medio": 0.9881564451448526,
+        "mejor_n_variables": 15,
+        "diversidad": 0.4026268115942029,
+        "evaluaciones_acumuladas": 85
+      },
+      {
+        "generacion": 4,
+        "mejor_fitness": 0.996875,
+        "fitness_medio": 0.9896283792361169,
+        "mejor_n_variables": 15,
+        "diversidad": 0.38722826086956524,
+        "evaluaciones_acumuladas": 102
+      },
+      {
+        "generacion": 5,
+        "mejor_fitness": 0.9970833333333333,
+        "fitness_medio": 0.991361727057391,
+        "mejor_n_variables": 14,
+        "diversidad": 0.356280193236715,
+        "evaluaciones_acumuladas": 123
+      },
+      {
+        "generacion": 6,
+        "mejor_fitness": 0.9977083333333333,
+        "fitness_medio": 0.9937547101952321,
+        "mejor_n_variables": 11,
+        "diversidad": 0.30963164251207725,
+        "evaluaciones_acumuladas": 143
+      },
+      {
+        "generacion": 7,
+        "mejor_fitness": 0.9977083333333333,
+        "fitness_medio": 0.9939299749231602,
+        "mejor_n_variables": 11,
+        "diversidad": 0.28502415458937197,
+        "evaluaciones_acumuladas": 161
+      },
+      {
+        "generacion": 8,
+        "mejor_fitness": 0.9979166666666667,
+        "fitness_medio": 0.9931775438404714,
+        "mejor_n_variables": 10,
+        "diversidad": 0.2693236714975845,
+        "evaluaciones_acumuladas": 180
+      },
+      {
+        "generacion": 9,
+        "mejor_fitness": 0.9979166666666667,
+        "fitness_medio": 0.9937398793045951,
+        "mejor_n_variables": 10,
+        "diversidad": 0.24365942028985507,
+        "evaluaciones_acumuladas": 200
+      },
+      {
+        "generacion": 10,
+        "mejor_fitness": 0.9979166666666667,
+        "fitness_medio": 0.9951083498431172,
+        "mejor_n_variables": 10,
+        "diversidad": 0.23777173913043478,
+        "evaluaciones_acumuladas": 215
+      },
+      {
+        "generacion": 11,
+        "mejor_fitness": 0.998125,
+        "fitness_medio": 0.9954768231856604,
+        "mejor_n_variables": 9,
+        "diversidad": 0.19142512077294685,
+        "evaluaciones_acumuladas": 233
+      },
+      {
+        "generacion": 12,
+        "mejor_fitness": 0.9985416666666667,
+        "fitness_medio": 0.9951923040884183,
+        "mejor_n_variables": 7,
+        "diversidad": 0.2439613526570048,
+        "evaluaciones_acumuladas": 254
+      }
+    ],
+    "frecuencia_variables": {
+      "age": 0.5,
+      "bp": 0.5833333333333334,
+      "bgr": 0.5416666666666666,
+      "bu": 0.0,
+      "sc": 0.9583333333333334,
+      "sod": 0.125,
+      "pot": 0.2916666666666667,
+      "hemo": 1.0,
+      "pcv": 0.0,
+      "wbcc": 0.041666666666666664,
+      "rbcc": 0.041666666666666664,
+      "sg": 0.9583333333333334,
+      "al": 0.375,
+      "su": 0.16666666666666666,
+      "rbc": 0.6666666666666666,
+      "pc": 0.125,
+      "pcc": 0.5833333333333334,
+      "ba": 0.08333333333333333,
+      "htn": 0.9583333333333334,
+      "dm": 1.0,
+      "cad": 0.041666666666666664,
+      "appet": 0.7916666666666666,
+      "pe": 0.08333333333333333,
+      "ane": 0.4166666666666667
+    },
+    "evaluaciones": 254,
+    "aciertos_cache": 58,
+    "tiempo_s": 267.3003366000048,
+    "parametros": {
+      "poblacion": 24,
+      "generaciones": 12,
+      "tasa_cruce": 0.85,
+      "tasa_mutacion": 0.041666666666666664,
+      "torneo": 3,
+      "elitismo": 2,
+      "penalizacion": 0.005,
+      "aptitud": "F1 (clase ERC) en CV 5 pliegues menos penalización"
+    }
+  },
+  "modelos_ga": {
+    "Regresión logística": {
+      "cv": {
+        "accuracy": {
+          "media": 0.9760416666666667,
+          "std": 0.02957306159703831,
+          "min": 0.875,
+          "max": 1.0
+        },
+        "precision": {
+          "media": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "recall": {
+          "media": 0.9616666666666666,
+          "std": 0.047316898555261284,
+          "min": 0.8,
+          "max": 1.0
+        },
+        "f1": {
+          "media": 0.9798253317240658,
+          "std": 0.026274389581862925,
+          "min": 0.8888888888888888,
+          "max": 1.0
+        },
+        "f1_macro": {
+          "media": 0.9750811332489877,
+          "std": 0.030046985120747972,
+          "min": 0.873015873015873,
+          "max": 1.0
+        },
+        "roc_auc": {
+          "media": 0.9994444444444444,
+          "std": 0.0009967152843338573,
+          "min": 0.996875,
+          "max": 1.0
+        },
+        "average_precision": {
+          "media": 0.9996766356949284,
+          "std": 0.000579720931157794,
+          "min": 0.9981845238095237,
+          "max": 1.0
+        },
+        "brier": {
+          "media": 0.020088601386315207,
+          "std": 0.014060739433063301,
+          "min": 0.005851519636462652,
+          "max": 0.06530984131720483
+        },
+        "fit_time_mean": 0.012783098220825195,
+        "n_pliegues": 15
+      },
+      "holdout": {
+        "threshold": 0.5,
+        "accuracy": 0.9625,
+        "precision": 1.0,
+        "recall": 0.94,
+        "f1": 0.9690721649484536,
+        "precision_macro": 0.9545454545454546,
+        "recall_macro": 0.97,
+        "f1_macro": 0.9607265586647029,
+        "roc_auc": 0.9986666666666667,
+        "average_precision": 0.9992078431372549,
+        "brier": 0.02623526041788295,
+        "log_loss": 0.08581343655907953,
+        "matriz": {
+          "tn": 30,
+          "fp": 0,
+          "fn": 3,
+          "tp": 47,
+          "filas_reales": [
+            [
+              30,
+              0
+            ],
+            [
+              3,
+              47
+            ]
+          ]
+        },
+        "n": 80,
+        "reporte_por_clase": {
+          "No ERC": {
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1-score": 0.9523809523809523,
+            "support": 30.0
+          },
+          "ERC": {
+            "precision": 1.0,
+            "recall": 0.94,
+            "f1-score": 0.9690721649484536,
+            "support": 50.0
+          },
+          "accuracy": 0.9625,
+          "macro avg": {
+            "precision": 0.9545454545454546,
+            "recall": 0.97,
+            "f1-score": 0.9607265586647029,
+            "support": 80.0
+          },
+          "weighted avg": {
+            "precision": 0.965909090909091,
+            "recall": 0.9625,
+            "f1-score": 0.9628129602356406,
+            "support": 80.0
+          }
+        },
+        "tiempo_ajuste_s": 0.011847799993120134
+      }
+    },
+    "SVM (RBF)": {
+      "cv": {
+        "accuracy": {
+          "media": 0.984375,
+          "std": 0.02282177322938192,
+          "min": 0.9375,
+          "max": 1.0
+        },
+        "precision": {
+          "media": 0.9916602481814292,
+          "std": 0.01737581625933931,
+          "min": 0.95,
+          "max": 1.0
+        },
+        "recall": {
+          "media": 0.9833333333333333,
+          "std": 0.023570226039551587,
+          "min": 0.925,
+          "max": 1.0
+        },
+        "f1": {
+          "media": 0.9873815620229123,
+          "std": 0.018423065075942647,
+          "min": 0.9487179487179487,
+          "max": 1.0
+        },
+        "f1_macro": {
+          "media": 0.9834247994415232,
+          "std": 0.024220566770703153,
+          "min": 0.9333333333333333,
+          "max": 1.0
+        },
+        "roc_auc": {
+          "media": 0.9990972222222222,
+          "std": 0.00204360263466142,
+          "min": 0.9927083333333333,
+          "max": 1.0
+        },
+        "average_precision": {
+          "media": 0.9994721101534324,
+          "std": 0.0012024801283521016,
+          "min": 0.9956821168775597,
+          "max": 1.0
+        },
+        "brier": {
+          "media": 0.011642838687780266,
+          "std": 0.011650109614273572,
+          "min": 0.0013504351604563393,
+          "max": 0.0413875201778557
+        },
+        "fit_time_mean": 0.03297066688537598,
+        "n_pliegues": 15
+      },
+      "holdout": {
+        "threshold": 0.5,
+        "accuracy": 0.9875,
+        "precision": 1.0,
+        "recall": 0.98,
+        "f1": 0.98989898989899,
+        "precision_macro": 0.9838709677419355,
+        "recall_macro": 0.99,
+        "f1_macro": 0.9867527736380195,
+        "roc_auc": 0.998,
+        "average_precision": 0.9988679245283019,
+        "brier": 0.012018993113130424,
+        "log_loss": 0.04766213982717915,
+        "matriz": {
+          "tn": 30,
+          "fp": 0,
+          "fn": 1,
+          "tp": 49,
+          "filas_reales": [
+            [
+              30,
+              0
+            ],
+            [
+              1,
+              49
+            ]
+          ]
+        },
+        "n": 80,
+        "reporte_por_clase": {
+          "No ERC": {
+            "precision": 0.967741935483871,
+            "recall": 1.0,
+            "f1-score": 0.9836065573770492,
+            "support": 30.0
+          },
+          "ERC": {
+            "precision": 1.0,
+            "recall": 0.98,
+            "f1-score": 0.98989898989899,
+            "support": 50.0
+          },
+          "accuracy": 0.9875,
+          "macro avg": {
+            "precision": 0.9838709677419355,
+            "recall": 0.99,
+            "f1-score": 0.9867527736380195,
+            "support": 80.0
+          },
+          "weighted avg": {
+            "precision": 0.9879032258064516,
+            "recall": 0.9875,
+            "f1-score": 0.9875393277032621,
+            "support": 80.0
+          }
+        },
+        "tiempo_ajuste_s": 0.032507199997780845
+      }
+    },
+    "Random Forest": {
+      "cv": {
+        "accuracy": {
+          "media": 0.996875,
+          "std": 0.008462540004829124,
+          "min": 0.96875,
+          "max": 1.0
+        },
+        "precision": {
+          "media": 0.9951993805652342,
+          "std": 0.012953168182350424,
+          "min": 0.9523809523809523,
+          "max": 1.0
+        },
+        "recall": {
+          "media": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "f1": {
+          "media": 0.9975509384723477,
+          "std": 0.00661982503496348,
+          "min": 0.975609756097561,
+          "max": 1.0
+        },
+        "f1_macro": {
+          "media": 0.996616974015699,
+          "std": 0.009174147927007718,
+          "min": 0.9660657476139979,
+          "max": 1.0
+        },
+        "roc_auc": {
+          "media": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "average_precision": {
+          "media": 1.0,
+          "std": 2.866583523299505e-17,
+          "min": 0.9999999999999999,
+          "max": 1.0
+        },
+        "brier": {
+          "media": 0.008759372277517942,
+          "std": 0.004621474035804651,
+          "min": 0.0016294329955477429,
+          "max": 0.017972925797880207
+        },
+        "fit_time_mean": 0.783124844233195,
+        "n_pliegues": 15
+      },
+      "holdout": {
+        "threshold": 0.5,
+        "accuracy": 0.975,
+        "precision": 1.0,
+        "recall": 0.96,
+        "f1": 0.9795918367346939,
+        "precision_macro": 0.96875,
+        "recall_macro": 0.98,
+        "f1_macro": 0.9736668861092824,
+        "roc_auc": 0.9993333333333333,
+        "average_precision": 0.9996078431372549,
+        "brier": 0.01492718545670597,
+        "log_loss": 0.0537940983746887,
+        "matriz": {
+          "tn": 30,
+          "fp": 0,
+          "fn": 2,
+          "tp": 48,
+          "filas_reales": [
+            [
+              30,
+              0
+            ],
+            [
+              2,
+              48
+            ]
+          ]
+        },
+        "n": 80,
+        "reporte_por_clase": {
+          "No ERC": {
+            "precision": 0.9375,
+            "recall": 1.0,
+            "f1-score": 0.967741935483871,
+            "support": 30.0
+          },
+          "ERC": {
+            "precision": 1.0,
+            "recall": 0.96,
+            "f1-score": 0.9795918367346939,
+            "support": 50.0
+          },
+          "accuracy": 0.975,
+          "macro avg": {
+            "precision": 0.96875,
+            "recall": 0.98,
+            "f1-score": 0.9736668861092824,
+            "support": 80.0
+          },
+          "weighted avg": {
+            "precision": 0.9765625,
+            "recall": 0.975,
+            "f1-score": 0.9751481237656353,
+            "support": 80.0
+          }
+        },
+        "tiempo_ajuste_s": 0.8257700999965891
+      }
+    }
+  },
+  "mejor_modelo_ga": "Random Forest",
+  "comparacion": {
+    "linea_base": {
+      "modelo": "Random Forest",
+      "n_variables": 24,
+      "cv": {
+        "accuracy": {
+          "media": 0.990625,
+          "std": 0.012499999999999999,
+          "min": 0.96875,
+          "max": 1.0
+        },
+        "precision": {
+          "media": 0.9871060782036393,
+          "std": 0.01722595153790083,
+          "min": 0.9523809523809523,
+          "max": 1.0
+        },
+        "recall": {
+          "media": 0.9983333333333333,
+          "std": 0.006236095644623241,
+          "min": 0.975,
+          "max": 1.0
+        },
+        "f1": {
+          "media": 0.992612165010539,
+          "std": 0.009843149152569636,
+          "min": 0.975,
+          "max": 1.0
+        },
+        "f1_macro": {
+          "media": 0.9898909833172749,
+          "std": 0.013488607110220586,
+          "min": 0.9660657476139979,
+          "max": 1.0
+        },
+        "roc_auc": {
+          "media": 0.9990972222222221,
+          "std": 0.0015621141498891491,
+          "min": 0.9947916666666667,
+          "max": 1.0
+        },
+        "average_precision": {
+          "media": 0.9994586585149807,
+          "std": 0.0009473576623001345,
+          "min": 0.9967906478488957,
+          "max": 1.0000000000000002
+        },
+        "brier": {
+          "media": 0.012450855047395524,
+          "std": 0.0058540856985818054,
+          "min": 0.005546405612806796,
+          "max": 0.023844442201723683
+        },
+        "fit_time_mean": 0.7455377101898193,
+        "n_pliegues": 15
+      },
+      "holdout": {
+        "threshold": 0.5,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "brier": 0.010573454190526152,
+        "log_loss": 0.056258137062483615,
+        "matriz": {
+          "tn": 30,
+          "fp": 0,
+          "fn": 0,
+          "tp": 50,
+          "filas_reales": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ]
+        },
+        "n": 80,
+        "reporte_por_clase": {
+          "No ERC": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 30.0
+          },
+          "ERC": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 50.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 80.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 80.0
+          }
+        },
+        "tiempo_ajuste_s": 1.0302896999928635
+      }
+    },
+    "con_ag": {
+      "modelo": "Random Forest",
+      "n_variables": 7,
+      "cv": {
+        "accuracy": {
+          "media": 0.996875,
+          "std": 0.008462540004829124,
+          "min": 0.96875,
+          "max": 1.0
+        },
+        "precision": {
+          "media": 0.9951993805652342,
+          "std": 0.012953168182350424,
+          "min": 0.9523809523809523,
+          "max": 1.0
+        },
+        "recall": {
+          "media": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "f1": {
+          "media": 0.9975509384723477,
+          "std": 0.00661982503496348,
+          "min": 0.975609756097561,
+          "max": 1.0
+        },
+        "f1_macro": {
+          "media": 0.996616974015699,
+          "std": 0.009174147927007718,
+          "min": 0.9660657476139979,
+          "max": 1.0
+        },
+        "roc_auc": {
+          "media": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "average_precision": {
+          "media": 1.0,
+          "std": 2.866583523299505e-17,
+          "min": 0.9999999999999999,
+          "max": 1.0
+        },
+        "brier": {
+          "media": 0.008759372277517942,
+          "std": 0.004621474035804651,
+          "min": 0.0016294329955477429,
+          "max": 0.017972925797880207
+        },
+        "fit_time_mean": 0.783124844233195,
+        "n_pliegues": 15
+      },
+      "holdout": {
+        "threshold": 0.5,
+        "accuracy": 0.975,
+        "precision": 1.0,
+        "recall": 0.96,
+        "f1": 0.9795918367346939,
+        "precision_macro": 0.96875,
+        "recall_macro": 0.98,
+        "f1_macro": 0.9736668861092824,
+        "roc_auc": 0.9993333333333333,
+        "average_precision": 0.9996078431372549,
+        "brier": 0.01492718545670597,
+        "log_loss": 0.0537940983746887,
+        "matriz": {
+          "tn": 30,
+          "fp": 0,
+          "fn": 2,
+          "tp": 48,
+          "filas_reales": [
+            [
+              30,
+              0
+            ],
+            [
+              2,
+              48
+            ]
+          ]
+        },
+        "n": 80,
+        "reporte_por_clase": {
+          "No ERC": {
+            "precision": 0.9375,
+            "recall": 1.0,
+            "f1-score": 0.967741935483871,
+            "support": 30.0
+          },
+          "ERC": {
+            "precision": 1.0,
+            "recall": 0.96,
+            "f1-score": 0.9795918367346939,
+            "support": 50.0
+          },
+          "accuracy": 0.975,
+          "macro avg": {
+            "precision": 0.96875,
+            "recall": 0.98,
+            "f1-score": 0.9736668861092824,
+            "support": 80.0
+          },
+          "weighted avg": {
+            "precision": 0.9765625,
+            "recall": 0.975,
+            "f1-score": 0.9751481237656353,
+            "support": 80.0
+          }
+        },
+        "tiempo_ajuste_s": 0.8257700999965891
+      }
+    }
+  },
+  "importancias": [
+    {
+      "variable": "hemo",
+      "importancia": 0.4148034098749214,
+      "importancia_relativa": 0.4148034098749214
+    },
+    {
+      "variable": "sg",
+      "importancia": 0.24625003435694787,
+      "importancia_relativa": 0.24625003435694787
+    },
+    {
+      "variable": "htn",
+      "importancia": 0.1402351231440049,
+      "importancia_relativa": 0.1402351231440049
+    },
+    {
+      "variable": "dm",
+      "importancia": 0.07086326825807172,
+      "importancia_relativa": 0.07086326825807172
+    },
+    {
+      "variable": "bgr",
+      "importancia": 0.062046197736651675,
+      "importancia_relativa": 0.062046197736651675
+    },
+    {
+      "variable": "appet",
+      "importancia": 0.031047526508577717,
+      "importancia_relativa": 0.031047526508577717
+    },
+    {
+      "variable": "ane",
+      "importancia": 0.011787208400645021,
+      "importancia_relativa": 0.011787208400645021
+    },
+    {
+      "variable": "missingindicator_sg",
+      "importancia": 0.009387395485513293,
+      "importancia_relativa": 0.009387395485513293
+    },
+    {
+      "variable": "missingindicator_hemo",
+      "importancia": 0.008645381209629325,
+      "importancia_relativa": 0.008645381209629325
+    },
+    {
+      "variable": "missingindicator_bgr",
+      "importancia": 0.004934455025037139,
+      "importancia_relativa": 0.004934455025037139
+    }
+  ],
+  "fuzzy": {
+    "reglas": [
+      {
+        "prob": "alta",
+        "creat": "muy_alta",
+        "hemo": "baja",
+        "salida": "alta"
+      },
+      {
+        "prob": "alta",
+        "creat": "muy_alta",
+        "hemo": "normal",
+        "salida": "alta"
+      },
+      {
+        "prob": "alta",
+        "creat": "elevada",
+        "hemo": "baja",
+        "salida": "alta"
+      },
+      {
+        "prob": "alta",
+        "creat": "elevada",
+        "hemo": "normal",
+        "salida": "alta"
+      },
+      {
+        "prob": "alta",
+        "creat": "normal",
+        "hemo": "baja",
+        "salida": "alta"
+      },
+      {
+        "prob": "alta",
+        "creat": "normal",
+        "hemo": "normal",
+        "salida": "media"
+      },
+      {
+        "prob": "media",
+        "creat": "muy_alta",
+        "hemo": "baja",
+        "salida": "alta"
+      },
+      {
+        "prob": "media",
+        "creat": "muy_alta",
+        "hemo": "normal",
+        "salida": "alta"
+      },
+      {
+        "prob": "media",
+        "creat": "elevada",
+        "hemo": "baja",
+        "salida": "alta"
+      },
+      {
+        "prob": "media",
+        "creat": "elevada",
+        "hemo": "normal",
+        "salida": "media"
+      },
+      {
+        "prob": "media",
+        "creat": "normal",
+        "hemo": "baja",
+        "salida": "media"
+      },
+      {
+        "prob": "media",
+        "creat": "normal",
+        "hemo": "normal",
+        "salida": "baja"
+      },
+      {
+        "prob": "baja",
+        "creat": "muy_alta",
+        "hemo": "baja",
+        "salida": "alta"
+      },
+      {
+        "prob": "baja",
+        "creat": "muy_alta",
+        "hemo": "normal",
+        "salida": "alta"
+      },
+      {
+        "prob": "baja",
+        "creat": "elevada",
+        "hemo": "baja",
+        "salida": "media"
+      },
+      {
+        "prob": "baja",
+        "creat": "elevada",
+        "hemo": "normal",
+        "salida": "media"
+      },
+      {
+        "prob": "baja",
+        "creat": "normal",
+        "hemo": "baja",
+        "salida": "media"
+      },
+      {
+        "prob": "baja",
+        "creat": "normal",
+        "hemo": "normal",
+        "salida": "baja"
+      }
+    ],
+    "conductas": {
+      "baja": "Seguimiento en atención primaria",
+      "media": "Consulta nefrológica no urgente",
+      "alta": "Derivación nefrológica prioritaria"
+    },
+    "casos": [
+      {
+        "paciente": 204,
+        "real": 1,
+        "probabilidad_ml": 1.0,
+        "prediccion_ml": 1,
+        "prioridad": 81.0,
+        "categoria": "alta",
+        "conducta": "Derivación nefrológica prioritaria. Evaluación en menos de 2 semanas; considerar ecografía renal y estudio de función renal completo.",
+        "confianza": 1.0,
+        "zona_gris": false,
+        "alerta_clinica": [
+          "Creatinina 13.50 mg/dL por encima del umbral (1.30 mg/dL).",
+          "Hemoglobina 8.8 g/dL por debajo del umbral (12.0 g/dL)."
+        ],
+        "explicacion": "El modelo estima una probabilidad de ERC de 100.00%. Con creatinina de 13.50 mg/dL y hemoglobina de 8.8 g/dL, la regla dominante es: si probabilidad=alta y creatinina=muy_alta y hemoglobina=baja entonces prioridad=alta La prioridad resultante es 81.0/100 (alta).",
+        "creatinina": 13.5,
+        "hemoglobina": 8.8,
+        "edad": 65.0
+      },
+      {
+        "paciente": 270,
+        "real": 0,
+        "probabilidad_ml": 0.0015,
+        "prediccion_ml": 0,
+        "prioridad": 22.73,
+        "categoria": "baja",
+        "conducta": "Seguimiento en atención primaria. Repetir creatinina y hemoglobina en 6 meses y controlar factores de riesgo (hipertensión, diabetes).",
+        "confianza": 0.9985,
+        "zona_gris": false,
+        "alerta_clinica": [],
+        "explicacion": "El modelo estima una probabilidad de ERC de 0.15%. Con creatinina de 1.10 mg/dL y hemoglobina de 14.3 g/dL, la regla dominante es: si probabilidad=baja y creatinina=normal y hemoglobina=normal entonces prioridad=baja La prioridad resultante es 22.7/100 (baja).",
+        "creatinina": 1.1,
+        "hemoglobina": 14.3,
+        "edad": 23.0
+      },
+      {
+        "paciente": 186,
+        "real": 1,
+        "probabilidad_ml": 0.4365,
+        "prediccion_ml": 0,
+        "prioridad": 19.88,
+        "categoria": "baja",
+        "conducta": "Seguimiento en atención primaria. Repetir creatinina y hemoglobina en 6 meses y controlar factores de riesgo (hipertensión, diabetes). Zona gris del modelo: se recomienda repetir la analítica y valorar el juicio clínico antes de descartar ERC.",
+        "confianza": 0.5635,
+        "zona_gris": true,
+        "alerta_clinica": [],
+        "explicacion": "El modelo estima una probabilidad de ERC de 43.65%. Con creatinina de 1.00 mg/dL y hemoglobina de 12.6 g/dL, la regla dominante es: si probabilidad=media y creatinina=normal y hemoglobina=normal entonces prioridad=baja La prioridad resultante es 19.9/100 (baja).",
+        "creatinina": 1.0,
+        "hemoglobina": NaN,
+        "edad": 8.0
+      },
+      {
+        "paciente": 61,
+        "real": 1,
+        "probabilidad_ml": 0.9888,
+        "prediccion_ml": 1,
+        "prioridad": 80.12,
+        "categoria": "alta",
+        "conducta": "Derivación nefrológica prioritaria. Evaluación en menos de 2 semanas; considerar ecografía renal y estudio de función renal completo.",
+        "confianza": 0.9888,
+        "zona_gris": false,
+        "alerta_clinica": [
+          "Creatinina 32.00 mg/dL por encima del umbral (1.30 mg/dL)."
+        ],
+        "explicacion": "El modelo estima una probabilidad de ERC de 98.88%. Con creatinina de 32.00 mg/dL y hemoglobina de 12.6 g/dL, la regla dominante es: sin regla dominante La prioridad resultante es 80.1/100 (alta).",
+        "creatinina": 32.0,
+        "hemoglobina": NaN,
+        "edad": 67.0
+      },
+      {
+        "paciente": 197,
+        "real": 1,
+        "probabilidad_ml": 1.0,
+        "prediccion_ml": 1,
+        "prioridad": 81.0,
+        "categoria": "alta",
+        "conducta": "Derivación nefrológica prioritaria. Evaluación en menos de 2 semanas; considerar ecografía renal y estudio de función renal completo.",
+        "confianza": 1.0,
+        "zona_gris": false,
+        "alerta_clinica": [
+          "Creatinina 9.30 mg/dL por encima del umbral (1.30 mg/dL).",
+          "Hemoglobina 6.8 g/dL por debajo del umbral (12.0 g/dL)."
+        ],
+        "explicacion": "El modelo estima una probabilidad de ERC de 100.00%. Con creatinina de 9.30 mg/dL y hemoglobina de 6.8 g/dL, la regla dominante es: si probabilidad=alta y creatinina=muy_alta y hemoglobina=baja entonces prioridad=alta La prioridad resultante es 81.0/100 (alta).",
+        "creatinina": 9.3,
+        "hemoglobina": 6.8,
+        "edad": 57.0
+      },
+      {
+        "paciente": 85,
+        "real": 1,
+        "probabilidad_ml": 1.0,
+        "prediccion_ml": 1,
+        "prioridad": 79.51,
+        "categoria": "alta",
+        "conducta": "Derivación nefrológica prioritaria. Evaluación en menos de 2 semanas; considerar ecografía renal y estudio de función renal completo.",
+        "confianza": 1.0,
+        "zona_gris": false,
+        "alerta_clinica": [
+          "Creatinina 1.50 mg/dL por encima del umbral (1.30 mg/dL).",
+          "Hemoglobina 9.9 g/dL por debajo del umbral (12.0 g/dL)."
+        ],
+        "explicacion": "El modelo estima una probabilidad de ERC de 100.00%. Con creatinina de 1.50 mg/dL y hemoglobina de 9.9 g/dL, la regla dominante es: si probabilidad=alta y creatinina=elevada y hemoglobina=baja entonces prioridad=alta La prioridad resultante es 79.5/100 (alta).",
+        "creatinina": 1.5,
+        "hemoglobina": 9.9,
+        "edad": 70.0
+      },
+      {
+        "paciente": 224,
+        "real": 1,
+        "probabilidad_ml": 0.2744,
+        "prediccion_ml": 0,
+        "prioridad": 50.0,
+        "categoria": "media",
+        "conducta": "Consulta nefrológica no urgente. Confirmar con laboratorio en 2-4 semanas e iniciar medidas de protección renal.",
+        "confianza": 0.7256,
+        "zona_gris": false,
+        "alerta_clinica": [
+          "Creatinina 2.20 mg/dL por encima del umbral (1.30 mg/dL)."
+        ],
+        "explicacion": "El modelo estima una probabilidad de ERC de 27.44%. Con creatinina de 2.20 mg/dL y hemoglobina de 12.6 g/dL, la regla dominante es: si probabilidad=baja y creatinina=elevada y hemoglobina=normal entonces prioridad=media La prioridad resultante es 50.0/100 (media).",
+        "creatinina": 2.2,
+        "hemoglobina": NaN,
+        "edad": 34.0
+      },
+      {
+        "paciente": 324,
+        "real": 0,
+        "probabilidad_ml": 0.3005,
+        "prediccion_ml": 0,
+        "prioridad": 21.28,
+        "categoria": "baja",
+        "conducta": "Seguimiento en atención primaria. Repetir creatinina y hemoglobina en 6 meses y controlar factores de riesgo (hipertensión, diabetes).",
+        "confianza": 0.6995,
+        "zona_gris": false,
+        "alerta_clinica": [],
+        "explicacion": "El modelo estima una probabilidad de ERC de 30.05%. Con creatinina de 0.70 mg/dL y hemoglobina de 12.6 g/dL, la regla dominante es: si probabilidad=baja y creatinina=normal y hemoglobina=normal entonces prioridad=baja La prioridad resultante es 21.3/100 (baja).",
+        "creatinina": 0.7,
+        "hemoglobina": NaN,
+        "edad": 40.0
+      }
+    ],
+    "escenarios": [
+      {
+        "escenario": "ERC avanzada evidente",
+        "prob_ml": 0.93,
+        "creatinina": 4.2,
+        "hemoglobina": 9.4,
+        "prioridad": 80.49377394636018,
+        "categoria": "alta",
+        "categoria_esperada": "alta",
+        "cumple": true,
+        "conducta": "Derivación nefrológica prioritaria. Evaluación en menos de 2 semanas; considerar ecografía renal y estudio de función renal completo.",
+        "lectura": "Coinciden modelo y laboratorio: derivación prioritaria."
+      },
+      {
+        "escenario": "Modelo subestima, laboratorio alerta",
+        "prob_ml": 0.08,
+        "creatinina": 5.1,
+        "hemoglobina": 8.8,
+        "prioridad": 80.42012398664755,
+        "categoria": "alta",
+        "categoria_esperada": "alta",
+        "cumple": true,
+        "conducta": "Derivación nefrológica prioritaria. Evaluación en menos de 2 semanas; considerar ecografía renal y estudio de función renal completo.",
+        "lectura": "El conocimiento clínico corrige un falso negativo del modelo."
+      },
+      {
+        "escenario": "Modelo alarmado, laboratorio normal",
+        "prob_ml": 0.94,
+        "creatinina": 0.9,
+        "hemoglobina": 14.1,
+        "prioridad": 49.99999999999999,
+        "categoria": "media",
+        "categoria_esperada": "media",
+        "cumple": true,
+        "conducta": "Consulta nefrológica no urgente. Confirmar con laboratorio en 2-4 semanas e iniciar medidas de protección renal.",
+        "lectura": "No se deriva de urgencia sin confirmación: posible falso positivo."
+      },
+      {
+        "escenario": "Zona gris con creatinina límite",
+        "prob_ml": 0.5,
+        "creatinina": 1.5,
+        "hemoglobina": 12.6,
+        "prioridad": 50.00000000000001,
+        "categoria": "media",
+        "categoria_esperada": "media",
+        "cumple": true,
+        "conducta": "Consulta nefrológica no urgente. Confirmar con laboratorio en 2-4 semanas e iniciar medidas de protección renal.",
+        "lectura": "La incertidumbre se comunica y se pide confirmación."
+      },
+      {
+        "escenario": "Anemia sin azoados elevados",
+        "prob_ml": 0.32,
+        "creatinina": 0.9,
+        "hemoglobina": 9.6,
+        "prioridad": 50.0,
+        "categoria": "media",
+        "categoria_esperada": "media",
+        "cumple": true,
+        "conducta": "Consulta nefrológica no urgente. Confirmar con laboratorio en 2-4 semanas e iniciar medidas de protección renal.",
+        "lectura": "La hemoglobina baja eleva la prioridad aunque el modelo dude."
+      },
+      {
+        "escenario": "Paciente sin hallazgos",
+        "prob_ml": 0.03,
+        "creatinina": 0.8,
+        "hemoglobina": 14.8,
+        "prioridad": 19.214912280701757,
+        "categoria": "baja",
+        "categoria_esperada": "baja",
+        "cumple": true,
+        "conducta": "Seguimiento en atención primaria. Repetir creatinina y hemoglobina en 6 meses y controlar factores de riesgo (hipertensión, diabetes).",
+        "lectura": "Seguimiento en atención primaria, sin sobrecargar nefrología."
+      }
+    ],
+    "resumen": {
+      "n": 80,
+      "conteo_categorias": {
+        "baja": 31,
+        "media": 7,
+        "alta": 42
+      },
+      "prioridad_media_por_clase": {
+        "ERC": 74.7072,
+        "No ERC": 20.97966666666667
+      },
+      "auc_prioridad": 0.9926666666666667,
+      "auc_ml": 0.9993333333333333,
+      "spearman_prob_prioridad": 0.8421196580291539,
+      "fn_ml": 2,
+      "escalamientos_ml_negativo": 0,
+      "escalamientos_ml_negativo_a_media": 1,
+      "escalamientos_ml_negativo_total": 1,
+      "escalamientos_ml_negativo_total_erc": 1,
+      "escalamientos_verdaderos_erc": 0,
+      "moderaciones_ml_positivo": 0,
+      "moderaciones_falsos_positivos": 0,
+      "zona_gris": 1,
+      "confianza_media": 0.9664674999999999,
+      "coincidencia_categoria_alta_con_ml": 0.925,
+      "escenarios_ok": 6,
+      "escenarios_total": 6
+    }
+  },
+  "integracion": {
+    "n": 80,
+    "conteo_categorias": {
+      "baja": 31,
+      "media": 7,
+      "alta": 42
+    },
+    "prioridad_media_por_clase": {
+      "ERC": 74.7072,
+      "No ERC": 20.97966666666667
+    },
+    "auc_prioridad": 0.9926666666666667,
+    "auc_ml": 0.9993333333333333,
+    "spearman_prob_prioridad": 0.8421196580291539,
+    "fn_ml": 2,
+    "escalamientos_ml_negativo": 0,
+    "escalamientos_ml_negativo_a_media": 1,
+    "escalamientos_ml_negativo_total": 1,
+    "escalamientos_ml_negativo_total_erc": 1,
+    "escalamientos_verdaderos_erc": 0,
+    "moderaciones_ml_positivo": 0,
+    "moderaciones_falsos_positivos": 0,
+    "zona_gris": 1,
+    "confianza_media": 0.9664674999999999,
+    "coincidencia_categoria_alta_con_ml": 0.925,
+    "escenarios_ok": 6,
+    "escenarios_total": 6
+  }
+}

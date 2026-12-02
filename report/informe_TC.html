@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<title>TC Grupo 401 · SAD-ERC</title>
+<style>
+:root{
+  --navy:#12324a; --teal:#1f6f6b; --copper:#b06a3b;
+  --ink:#1b2733; --muted:#5d6b78; --line:#d5dee5; --soft:#f2f7f9;
+}
+@page{ size:A4; margin:14mm 16mm 17mm 16mm; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff}
+body{
+  font-family:"Cambria","Georgia",serif; color:var(--ink);
+  font-size:9.3pt; line-height:1.37; text-align:justify;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+h1,h2,h3,h4,p{margin:0}
+p{margin:0 0 2mm; text-indent:0}
+a{color:var(--teal); text-decoration:none}
+.small{font-size:8pt}
+.muted{color:var(--muted)}
+.c{text-align:center}
+.strong{font-weight:700;color:var(--navy)}
+
+.masthead{border-bottom:1.4pt solid var(--navy); padding-bottom:2.2mm; margin-bottom:3.4mm}
+.masthead .uni{font-family:"Helvetica","Arial",sans-serif; font-size:7.3pt;
+  letter-spacing:.13em; text-transform:uppercase; color:var(--teal); font-weight:700}
+.masthead .course{font-family:"Helvetica","Arial",sans-serif; font-size:7.2pt;
+  color:var(--muted); margin-top:.8mm}
+h1.title{font-size:19.5pt; line-height:1.12; color:var(--navy); margin:4mm 0 2.2mm;
+  letter-spacing:-.01em; text-align:left}
+.subtitle{font-size:10.2pt; font-style:italic; color:#34495a; margin-bottom:3mm; text-align:left}
+.authors{font-size:10pt; margin-bottom:1mm}
+.affil{font-family:"Helvetica","Arial",sans-serif; font-size:7.9pt; color:var(--muted); line-height:1.45}
+.repo{background:var(--soft); border-left:2.6pt solid var(--teal); padding:2.2mm 3mm;
+  margin:2.8mm 0 3.4mm; font-family:"Helvetica","Arial",sans-serif; font-size:7.9pt; line-height:1.45}
+.repo b{color:var(--navy)}
+.repo .warn{color:#8a4b1f}
+
+.abstract{background:#fbfcfd; border:.6pt solid var(--line); border-top:2.2pt solid var(--navy);
+  padding:3mm 3.8mm; margin:3mm 0 2.6mm}
+.abstract h2{font-family:"Helvetica","Arial",sans-serif; font-size:7.8pt; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--teal); margin:0 0 1.4mm; border:none; padding:0}
+.abstract p{font-size:9pt; line-height:1.38; margin-bottom:1.6mm}
+.keywords{font-family:"Helvetica","Arial",sans-serif; font-size:7.9pt; color:var(--muted)}
+.keywords b{color:var(--navy)}
+
+h2.sec{font-size:12.6pt; color:var(--navy); margin:4mm 0 1.8mm;
+  padding-bottom:1mm; border-bottom:.8pt solid var(--line); text-align:left;
+  break-after:avoid}
+h3.sub{font-size:10.4pt; color:var(--navy); margin:3.2mm 0 1.2mm; text-align:left;
+  break-after:avoid}
+h3.sub .num{color:var(--copper); font-family:"Helvetica","Arial",sans-serif; font-size:8.4pt;
+  letter-spacing:.05em; margin-right:1mm}
+h4{font-size:9.6pt; color:var(--teal); margin:2.4mm 0 .8mm; text-align:left}
+.lead{font-size:9.8pt}
+
+figure{margin:1.8mm 0 2.2mm; break-inside:avoid; text-align:center}
+figure img{width:100%; display:block; margin:0 auto; border:.5pt solid var(--line)}
+figure img.narrow{width:80%}
+figure img.mid{width:90%}
+figure img.compact{width:86%}
+.figrow{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:2mm 0 2.6mm;
+  break-inside:avoid;align-items:start}
+.figrow .cell{min-width:0}
+.figrow img{width:100%;display:block;border:.5pt solid var(--line)}
+.figrow .cap{margin-top:.9mm}
+figcaption, .caption{font-family:"Helvetica","Arial",sans-serif; font-size:7.4pt;
+  color:var(--muted); line-height:1.32; margin-top:1.1mm; text-align:left}
+figcaption b, .caption b{color:var(--navy)}
+table{width:100%; border-collapse:collapse; margin:1.4mm 0 1.8mm; font-size:7.9pt;
+  break-inside:avoid}
+th{background:var(--navy); color:#fff; font-family:"Helvetica","Arial",sans-serif;
+  font-size:7pt; letter-spacing:.02em; text-align:left; padding:1.4mm 1.5mm; font-weight:700}
+td{padding:1.05mm 1.5mm; border-bottom:.45pt solid var(--line); vertical-align:top}
+tr:nth-child(even) td{background:#f8fafb}
+td.c,th.c{text-align:center}
+td.sep,th.sep{width:2.6mm;padding:0;border-bottom:none;border-left:.5pt solid var(--line)}
+table.compact{font-size:7.2pt}
+table.compact td{padding:.55mm 1.1mm}
+table.compact th{padding:.9mm 1.1mm;font-size:6.6pt}
+.tbl-note{font-family:"Helvetica","Arial",sans-serif; font-size:7.3pt; color:var(--muted);
+  margin:-.9mm 0 2.2mm; line-height:1.3}
+
+.box{background:var(--soft); border-left:2.4pt solid var(--teal); padding:2.3mm 3.1mm;
+  margin:2.2mm 0; break-inside:avoid; font-size:8.8pt}
+.box .t{font-family:"Helvetica","Arial",sans-serif; font-size:7.2pt; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--teal); margin-bottom:.8mm}
+.box p{margin-bottom:.8mm}
+.box p:last-child{margin-bottom:0}
+.eq{font-family:"Cambria","Georgia",serif; font-style:italic; text-align:center;
+  margin:1.6mm 0; font-size:9pt; break-inside:avoid}
+.eq .n{font-style:normal; color:var(--muted); font-size:8pt; margin-left:6mm}
+ul,ol{margin:.8mm 0 2mm 4.6mm; padding:0}
+li{margin-bottom:.7mm}
+pre{font-family:"Consolas","Courier New",monospace; font-size:7pt; line-height:1.32;
+  background:#f7f9fa; border:.5pt solid var(--line); padding:1.8mm 2.6mm; margin:1.6mm 0;
+  white-space:pre-wrap; break-inside:avoid}
+.algo{font-size:8.2pt; margin:1.8mm 0 2.2mm}
+.algo .t{font-family:"Helvetica","Arial",sans-serif; font-size:7.2pt; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--copper); margin-bottom:.8mm}
+.refs{font-size:8.2pt; line-height:1.34}
+.refs p{margin-bottom:1.2mm; padding-left:5mm; text-indent:-5mm; text-align:left}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm}
+</style></head>
+<body>
+
+<div class="masthead">
+  <div class="uni">Universidad de las Ciencias Informáticas</div>
+  <div class="course">Departamento de Inteligencia Computacional · Inteligencia Artificial y Aprendizaje Automático · Grupo 401</div>
+</div>
+
+<h1 class="title">SAD-ERC: sistema inteligente de apoyo a la decisión para el tamizaje de enfermedad renal crónica mediante aprendizaje automático, lógica difusa y algoritmos genéticos</h1>
+<div class="subtitle">De la probabilidad a la conducta clínica: un pipeline explicable que no se conforma con la exactitud</div>
+<div class="authors"><b>Dennis A. Rodríguez Larramendi</b></div>
+<div class="affil">Universidad de las Ciencias Informáticas, La Habana, Cuba · Grupo 401<br>
+Trabajo de Curso · 2 de diciembre de 2026</div>
+
+<div class="repo">
+  <b>Código fuente y reproducibilidad:</b> <a href="https://github.com/Dennis970811/TC_Grupo401_Nefrologia">https://github.com/Dennis970811/TC_Grupo401_Nefrologia</a><br>
+  El repositorio incluye el dataset, el pipeline completo, las pruebas unitarias, las figuras
+  y las instrucciones de ejecución. Semilla global: 42.
+</div>
+
+<div class="abstract">
+  <h2>Resumen</h2>
+  <p>La enfermedad renal crónica (ERC) es silenciosa en sus primeras etapas y su diagnóstico
+  tardío reduce las opciones terapéuticas. Este trabajo presenta SAD-ERC, un sistema de apoyo a
+  la decisión que integra tres paradigmas de la inteligencia artificial sobre el dataset público
+  <i>Chronic Kidney Disease</i> de la UCI (400 pacientes, 24 variables, 62,5 % con ERC).
+  El módulo de aprendizaje automático compara regresión logística, una máquina de vectores de
+  soporte con núcleo RBF y un bosque aleatorio, con validación cruzada repetida y un conjunto
+  de prueba reservado. Un algoritmo genético implementado desde cero selecciona el subconjunto
+  de 7 variables que maximiza el F1 de la clase ERC, y un sistema de inferencia difusa tipo
+  Mamdani combina la probabilidad del modelo con creatinina y hemoglobina para producir una
+  prioridad de derivación, una conducta recomendada y alertas clínicas. El modelo final fue
+  <b>Random Forest</b> sobre 7 variables, con un F1 de <b>98,0 %</b> en prueba, un F1
+  de 0,9976 en validación cruzada y un Brier de 0,015. El sistema no sustituye al
+  clínico: hace explícita la incertidumbre, marca la zona gris del modelo y permite que el
+  conocimiento experto escale la prioridad cuando los marcadores de laboratorio son alarmantes.
+  Se discute por qué una exactitud cercana al 100 % no basta y por qué el subconjunto óptimo
+  para el modelo no coincide con el conjunto de variables que un nefrólogo consideraría
+  imprescindible.</p>
+  <div class="keywords"><b>Palabras clave:</b> enfermedad renal crónica · apoyo a la decisión ·
+  aprendizaje automático · lógica difusa · algoritmos genéticos · métricas de evaluación.</div>
+</div>
+
+<h2 class="sec">1. Introducción</h2>
+<p class="lead">Un modelo con 96 % de exactitud puede ser un mal sistema de apoyo a la decisión.
+La regresión logística de este estudio alcanzó 96,25 % de exactitud en prueba y aun así dejó
+sin detectar a 3 de los 50 pacientes con ERC: la cifra global esconde un problema clínico
+serio. Ese es el punto de partida del trabajo. La ERC es un caso paradigmático porque progresa
+durante años sin síntomas, se detecta a menudo en estadios avanzados y su manejo temprano depende
+de pruebas sencillas —creatinina, filtrado glomerular, proteinuria— que rara vez se interpretan
+de forma integrada.</p>
+
+<p>El Trabajo de Curso exige construir un sistema que no sea la suma de tres tareas aisladas.
+Este proyecto asume esa exigencia como una restricción de diseño: el algoritmo genético no se
+ejecuta “por cumplir”, sino que define las variables que alimentan al modelo final; el modelo no
+entrega una etiqueta desnuda, sino una probabilidad; y el módulo difuso no repite esa
+probabilidad, sino que la confronta con dos marcadores clínicos y produce una conducta
+operativa. La pregunta que guía el diseño es sencilla: <i>¿qué debería hacer un médico con la
+salida del modelo?</i></p>
+
+<p>Los objetivos específicos son: (i) construir un pipeline reproducible de clasificación de ERC
+con preprocesamiento, comparación de tres algoritmos supervisados y validación rigurosa;
+(ii) implementar un componente de conocimiento e incertidumbre que interprete la salida del
+modelo y la complemente con reglas clínicas; (iii) usar un algoritmo genético para seleccionar
+variables maximizando el F1; y (iv) evaluar la integración de los tres módulos con casos
+representativos, métricas y análisis crítico.</p>
+
+<p>Las contribuciones principales son: un sistema completo y reproducible sobre un dataset
+público con valores faltantes y variables mixtas; una comparación honesta entre tres familias de
+modelos bajo el mismo preprocesamiento; un AG desde cero, con trazabilidad de su convergencia y
+del subconjunto seleccionado; un motor difuso de 18 reglas que puede corregir al modelo; y un
+análisis explícito de por qué la exactitud es insuficiente en decisiones críticas.</p>
+
+<h2 class="sec">2. Trabajos relacionados y marco conceptual</h2>
+<p>La literatura sobre ERC y aprendizaje automático es amplia. La mayoría de los estudios aplican
+árboles, bosques aleatorios, máquinas de vectores de soporte o redes neuronales a registros
+clínicos y reportan exactitudes superiores al 90 %; sin embargo, muchos no separan la selección
+de variables del conjunto de prueba ni discuten la calibración de las probabilidades. Esa omisión
+es relevante porque un clasificador puede ordenar bien a los pacientes y, al mismo tiempo,
+producir probabilidades mal calibradas, lo que arruina cualquier capa de decisión que dependa de
+ellas (Brier, 1950; Saito y Rehmsmeier, 2015).</p>
+
+<p>Los sistemas de apoyo a la decisión clínica combinan, desde los años ochenta, modelos
+cuantitativos con conocimiento simbólico. La lógica difusa de Zadeh (1965) y el modelo de
+Mamdani y Assilian (1975) permiten representar términos imprecisos —“creatinina elevada”,
+“riesgo alto”— y encadenar reglas del tipo <i>si-entonces</i>. Frente a un umbral rígido, la
+inferencia difusa produce transiciones suaves y una salida graduada, más adecuada para priorizar
+que para etiquetar. Los algoritmos genéticos, propuestos por Holland (1975) y difundidos por
+Goldberg (1989), son una alternativa robusta para la selección de variables cuando el espacio de
+búsqueda es combinatorio y la función de aptitud es costosa.</p>
+
+<p>El vacío que este trabajo aborda no es la falta de un modelo más preciso —el dataset es
+pequeño y relativamente separable—, sino la falta de <b>integración explicable</b>. Un sistema
+que solo reporte exactitud no responde a las preguntas del tribunal ni a las del clínico: ¿qué
+variables sostienen la decisión?, ¿qué pasa cuando el modelo duda?, ¿qué aporta el conocimiento
+experto que el modelo no tiene? La arquitectura propuesta intenta responderlas de forma
+verificable y, cuando no puede, lo declara.</p>
+
+<h2 class="sec">3. Materiales y métodos</h2>
+
+<h3 class="sub"><span class="num">3.1</span>Dataset y análisis exploratorio</h3>
+<p>Se utilizó el dataset <i>Chronic Kidney Disease</i> (etapa temprana) de la UCI, recopilado por
+Rubini y Eswaran (2015). Contiene 400 pacientes (250 con ERC y 150 sin ERC;
+62,5 % de positivos) y 24 variables predictoras: 11 numéricas, 3 ordinales y 10
+binarias. La variable objetivo es <i>class</i> (<i>ckd</i> / <i>notckd</i>). El archivo original
+codifica los faltantes con el símbolo <span class="small">?</span> y contiene tres líneas con una
+coma extra; el lector implementado normaliza ambos problemas de forma explícita, sin eliminar
+pacientes.</p>
+<table><thead><tr><th style="width:17%">Grupo</th><th>Variables</th><th class="c" style="width:8%">n</th></tr></thead><tbody><tr><td><b>Numéricas</b></td><td>age, bp, bgr, bu, sc, sod, pot, hemo, pcv, wbcc, rbcc</td><td class="c">11</td></tr><tr><td><b>Ordinales</b></td><td>sg (densidad urinaria), al (albúmina), su (azúcar)</td><td class="c">3</td></tr><tr><td><b>Binarias</b></td><td>rbc, pc, pcc, ba, htn, dm, cad, appet, pe, ane</td><td class="c">10</td></tr><tr><td><b>Objetivo</b></td><td>class: ckd (1) / notckd (0)</td><td class="c">1</td></tr></tbody></table><div class="caption"><b>Cuadro 1.</b> Composición del dataset. Las ordinales se tratan como numéricas porque sus categorías tienen orden clínico; las binarias se codifican como 0/1.</div>
+<p>La auditoría detectó <b>1012 celdas faltantes</b> (10,1 % del total) en
+<b>24 variables</b>, sin duplicados. Los faltantes no se eliminaron: en un contexto
+clínico, descartar pacientes porque no se realizó una prueba introduce sesgo de selección. En su
+lugar, la imputación se realiza dentro del pipeline, ajustada solo con el pliegue de
+entrenamiento. La Figura 1 resume el desbalance y los faltantes; la Figura 2
+muestra que creatinina y hemoglobina separan parcialmente a los grupos, aunque con solapamiento,
+lo que justifica un modelo multivariado y una capa de decisión.</p>
+
+<h3 class="sub"><span class="num">3.2</span>Módulo 1: pipeline de aprendizaje automático</h3>
+<p>El preprocesamiento se encapsuló en un <i>ColumnTransformer</i> para evitar fuga de
+información. Las variables numéricas y ordinales siguen tres pasos: imputación por mediana con
+indicador de faltante, recorte de valores extremos a los cuantiles 1 % y 99 % (winsorización) y
+estandarización. Las binarias se imputan por moda, se codifican como 0/1 y se estandarizan. La
+winsorización se eligió frente a la eliminación de atípicos porque un paciente con creatinina muy
+alta no es un “error”: es precisamente el caso que el sistema debe priorizar.</p>
+<div class="figrow"><div class="cell"><img src="../results/figures/fig_eda.png" alt="Figura 1"><div class="cap"><b>Figura 1.</b> Análisis exploratorio: distribución de la clase (a) y porcentaje de faltantes por variable (b). La densidad urinaria y los recuentos celulares son las más incompletas.</div></div><div class="cell"><img src="../results/figures/fig_clinico.png" alt="Figura 2"><div class="cap"><b>Figura 2.</b> Creatinina y hemoglobina por clase. Ambas separan parcialmente, con solapamiento en la zona de decisión: ninguna basta por sí sola.</div></div></div>
+<p>Se compararon tres modelos: regresión logística con penalización L2 y pesos balanceados,
+máquina de vectores de soporte con núcleo RBF calibrada mediante validación interna, y bosque
+aleatorio con 400 árboles, hojas mínimas de 2 y pesos balanceados por submuestra. La selección no
+se basó en una sola métrica. La métrica principal fue el F1 de la clase ERC, acompañada de
+<i>recall</i>, AUC, precisión, exactitud y Brier. El F1 y el <i>recall</i> son prioritarios porque
+el costo de un falso negativo —enviar a seguimiento a un paciente que tiene ERC— es mayor que el
+de un falso positivo, que solo implica una consulta adicional. El Brier se incluyó porque la
+salida del modelo alimenta un sistema difuso que necesita probabilidades razonablemente
+calibradas.</p>
+
+<div class="eq">Precisión = TP / (TP + FP) &nbsp;·&nbsp; Recall = TP / (TP + FN) &nbsp;·&nbsp; F1 = 2 · (Precisión · Recall) / (Precisión + Recall)</div>
+<div class="eq">Brier = (1/N) Σ (p<sub>i</sub> − y<sub>i</sub>)² <span class="n">(1)</span></div>
+
+<p>La validación fue cruzada estratificada de 5 pliegues por 3 repeticiones (15 ajustes por
+modelo) sobre el 80 % de entrenamiento (320 pacientes). El 20 % restante (80
+pacientes) se reservó para una evaluación final única. Además, el AG se ejecutó <b>solo</b> sobre
+el conjunto de entrenamiento; el conjunto de prueba no participó en la selección de variables ni
+en el ajuste de hiperparámetros.</p>
+
+<h3 class="sub"><span class="num">3.3</span>Módulo 3: algoritmo genético de selección de variables</h3>
+<p>Se implementó un AG generacional desde cero (<span class="small">src/tc_system/ga.py</span>),
+sin librerías evolutivas, para dejar explícitos el cromosoma y cada operador. Cada cromosoma es
+un vector binario de 24 genes: 1 indica que la variable entra al modelo y 0 que se
+descarta. La población inicial combina el vector de unos (línea base), un vector denso y vectores
+aleatorios con densidades alternadas. La función de aptitud es el F1 medio de una validación
+cruzada de 5 pliegues sobre el conjunto de entrenamiento, menos una penalización por parsimonia:</p>
+
+<div class="eq">F(ch) = (1/5) Σ<sub>k=1..5</sub> F1<sub>k</sub>(ch) − λ · |ch| / 24, &nbsp; λ = 0,005 <span class="n">(2)</span></div>
+
+<p>La penalización es pequeña a propósito: no se busca el modelo más pequeño, sino evitar que el
+AG acumule variables redundantes cuando el F1 es prácticamente el mismo. La selección es por
+torneo (tamaño 3), el cruce es uniforme con probabilidad 0,85, la mutación es por bit-flip con
+probabilidad 1/24 y se conservan los dos mejores individuos (elitismo). El Cuadro
+2 resume la configuración y el Algoritmo 1 describe el bucle.</p>
+<table><thead><tr><th style="width:34%">Parámetro</th><th>Valor</th></tr></thead><tbody><tr><td>Población</td><td>24 individuos</td></tr><tr><td>Generaciones</td><td>12</td></tr><tr><td>Cromosoma</td><td>24 genes binarios</td></tr><tr><td>Selección</td><td>Torneo de tamaño 3</td></tr><tr><td>Cruce</td><td>Uniforme, p = 0,85</td></tr><tr><td>Mutación</td><td>Bit-flip, p = 1/24 ≈ 0,0417</td></tr><tr><td>Elitismo</td><td>2 individuos</td></tr><tr><td>Penalización λ</td><td>0,005</td></tr><tr><td>Aptitud</td><td>F1 (clase ERC) en CV 5 pliegues − λ·|ch|/24</td></tr></tbody></table><div class="caption"><b>Cuadro 2.</b> Configuración del algoritmo genético. El presupuesto se fijó antes de observar los resultados, para no ajustarlo a conveniencia.</div>
+<div class="algo"><div class="t">Algoritmo 1 · AG de selección de variables</div>
+<pre>P ← {unos, denso, aleatorios con densidad 0,45 / 0,30}
+para g = 1 .. G:
+    evaluar F(ch) para cada ch ∈ P        # CV 5 pliegues, F1 − λ·|ch|/24
+    ordenar P por F
+    P' ← los dos mejores (elitismo)
+    mientras |P'| &lt; |P|:
+        p1, p2 ← torneo(P); c1, c2 ← cruce_uniforme(p1, p2)
+        c1, c2 ← mutar(c1), mutar(c2)     # se evita el cromosoma vacío
+        P' ← P' ∪ {c1, c2}
+    P ← P'
+devolver argmáx F(ch), historial y frecuencia de variables</pre></div>
+
+<h3 class="sub"><span class="num">3.4</span>Módulo 2: sistema de inferencia difusa</h3>
+<p>El motor difuso recibe tres entradas: la probabilidad de ERC del modelo (<i>prob_ml</i>,
+0–1), la creatinina sérica (<i>sc</i>, mg/dL) y la hemoglobina (<i>hemo</i>, g/dL). La primera
+aporta la evidencia multivariada del modelo; las otras dos son marcadores directos de función
+renal y de anemia asociada. Cada variable se describe con conjuntos difusos triangulares o
+trapezoidales (Figura 9): probabilidad baja/media/alta, creatinina
+normal/elevada/muy alta y hemoglobina baja/normal. La salida es una prioridad de 0 a 100 con tres
+conjuntos y defusificación por centroide:</p>
+
+<div class="eq">p* = ∫ x · μ<sub>salida</sub>(x) dx / ∫ μ<sub>salida</sub>(x) dx <span class="n">(3)</span></div>
+
+<p>La base contiene las 18 combinaciones de las tres entradas (Cuadro 3). Las reglas
+no son arbitrarias: codifican dos ideas clínicas. Primero, una creatinina muy alta o una
+hemoglobina muy baja deben <b>escalar</b> la prioridad incluso si el modelo se equivoca o duda.
+Segundo, una probabilidad alta con marcadores normales no justifica una derivación urgente: puede
+ser un falso positivo y conviene confirmar. Esa asimetría es la que diferencia al módulo difuso
+de un simple umbral sobre la probabilidad.</p>
+<table><thead><tr><th class="c" style="width:5%">#</th><th class="c">Prob.</th><th class="c">Creat.</th><th class="c">Hemo.</th><th class="c">Prior.</th><th class="sep"></th><th class="c" style="width:5%">#</th><th class="c">Prob.</th><th class="c">Creat.</th><th class="c">Hemo.</th><th class="c">Prior.</th></tr></thead><tbody><tr><td class="c">R1</td><td class="c">Alta</td><td class="c">Muy alta</td><td class="c">Baja</td><td class="c strong">Alta</td><td class="sep"></td><td class="c">R10</td><td class="c">Media</td><td class="c">Elevada</td><td class="c">Normal</td><td class="c strong">Media</td></tr><tr><td class="c">R2</td><td class="c">Alta</td><td class="c">Muy alta</td><td class="c">Normal</td><td class="c strong">Alta</td><td class="sep"></td><td class="c">R11</td><td class="c">Media</td><td class="c">Normal</td><td class="c">Baja</td><td class="c strong">Media</td></tr><tr><td class="c">R3</td><td class="c">Alta</td><td class="c">Elevada</td><td class="c">Baja</td><td class="c strong">Alta</td><td class="sep"></td><td class="c">R12</td><td class="c">Media</td><td class="c">Normal</td><td class="c">Normal</td><td class="c strong">Baja</td></tr><tr><td class="c">R4</td><td class="c">Alta</td><td class="c">Elevada</td><td class="c">Normal</td><td class="c strong">Alta</td><td class="sep"></td><td class="c">R13</td><td class="c">Baja</td><td class="c">Muy alta</td><td class="c">Baja</td><td class="c strong">Alta</td></tr><tr><td class="c">R5</td><td class="c">Alta</td><td class="c">Normal</td><td class="c">Baja</td><td class="c strong">Alta</td><td class="sep"></td><td class="c">R14</td><td class="c">Baja</td><td class="c">Muy alta</td><td class="c">Normal</td><td class="c strong">Alta</td></tr><tr><td class="c">R6</td><td class="c">Alta</td><td class="c">Normal</td><td class="c">Normal</td><td class="c strong">Media</td><td class="sep"></td><td class="c">R15</td><td class="c">Baja</td><td class="c">Elevada</td><td class="c">Baja</td><td class="c strong">Media</td></tr><tr><td class="c">R7</td><td class="c">Media</td><td class="c">Muy alta</td><td class="c">Baja</td><td class="c strong">Alta</td><td class="sep"></td><td class="c">R16</td><td class="c">Baja</td><td class="c">Elevada</td><td class="c">Normal</td><td class="c strong">Media</td></tr><tr><td class="c">R8</td><td class="c">Media</td><td class="c">Muy alta</td><td class="c">Normal</td><td class="c strong">Alta</td><td class="sep"></td><td class="c">R17</td><td class="c">Baja</td><td class="c">Normal</td><td class="c">Baja</td><td class="c strong">Media</td></tr><tr><td class="c">R9</td><td class="c">Media</td><td class="c">Elevada</td><td class="c">Baja</td><td class="c strong">Alta</td><td class="sep"></td><td class="c">R18</td><td class="c">Baja</td><td class="c">Normal</td><td class="c">Normal</td><td class="c strong">Baja</td></tr></tbody></table><div class="caption"><b>Cuadro 3.</b> Base completa de 18 reglas Mamdani, leída en dos columnas (R1–R9 a la izquierda y R10–R18 a la derecha). La prioridad se defusifica por centroide; los cortes operativos son &lt;40 baja, 40–65 media y ≥65 alta.</div>
+<h3 class="sub"><span class="num">3.5</span>Integración y lógica de decisión</h3>
+<p>El sistema integrado (Figura 3) recibe los datos del paciente, aplica el
+pipeline entrenado, obtiene la probabilidad y la envía al motor difuso junto con creatinina y
+hemoglobina. La salida incluye la prioridad, la categoría, la conducta recomendada, las alertas
+de laboratorio, la confianza (<i>máx</i>(p, 1−p)) y una marca de <b>zona gris</b> cuando
+0,40 ≤ p ≤ 0,60. En esa zona el sistema no oculta la duda: añade a la conducta la recomendación de
+repetir la analítica y valorar el juicio clínico. El Algoritmo 2 resume el flujo.</p>
+<figure><img src="../results/figures/fig_arquitectura.png" alt="Figura 3"><figcaption><b>Figura 3.</b> Arquitectura de SAD-ERC. El AG selecciona las variables que alimentan al modelo; el modelo entrega una probabilidad; el módulo difuso la combina con creatinina y hemoglobina y produce la decisión final. El bucle sobre el módulo de ML representa la realimentación del AG sobre el espacio de variables, no sobre los parámetros del modelo.</figcaption></figure>
+<div class="algo"><div class="t">Algoritmo 2 · Decisión integrada</div>
+<pre>entrada: paciente x (24 variables)
+x' ← imputar / winsorizar / escalar(x) con el pipeline ajustado en train
+p ← modelo.predict_proba(x'[variables_AG])[0, 1]
+prioridad ← difuso(p, creatinina(x), hemoglobina(x))
+si creatinina ≥ 1,3 o hemoglobina &lt; 12: añadir alerta clínica
+si 0,40 ≤ p ≤ 0,60: marcar zona gris y recomendar confirmación
+devolver p, prioridad, categoría, conducta, alertas y explicación</pre></div>
+
+<h2 class="sec">4. Resultados y discusión</h2>
+
+<h3 class="sub"><span class="num">4.1</span>Comparación de modelos supervisados</h3>
+<p>Los tres modelos alcanzaron un desempeño alto, coherente con la naturaleza del dataset. El
+mejor modelo base fue <b>Random Forest</b>, con un F1 de validación cruzada de 0,9926 y un F1
+de prueba de 100,0 %. El Cuadro 4 presenta la comparación completa. La diferencia
+entre modelos es pequeña; la decisión no puede basarse solo en la media, sino también en la
+estabilidad entre pliegues y en el comportamiento probabilístico.</p>
+<table><thead><tr><th style="width:22%">Modelo</th><th class="c">F1 CV</th><th class="c">Recall CV</th><th class="c">AUC CV</th><th class="c">Brier CV</th><th class="c">F1 test</th><th class="c">Recall test</th><th class="c">Exact. test</th></tr></thead><tbody><tr><td>Regresión logística</td><td class="c">0,978 ± 0,018</td><td class="c">0,960 ± 0,034</td><td class="c">0,999 ± 0,001</td><td class="c">0,017</td><td class="c strong">96,9</td><td class="c">94,0</td><td class="c">96,2</td></tr><tr><td>SVM (RBF)</td><td class="c">0,990 ± 0,016</td><td class="c">0,998 ± 0,006</td><td class="c">0,999 ± 0,002</td><td class="c">0,011</td><td class="c strong">98,0</td><td class="c">96,0</td><td class="c">97,5</td></tr><tr><td class="strong">Random Forest</td><td class="c">0,993 ± 0,010</td><td class="c">0,998 ± 0,006</td><td class="c">0,999 ± 0,002</td><td class="c">0,012</td><td class="c strong">100,0</td><td class="c">100,0</td><td class="c">100,0</td></tr></tbody></table><div class="caption"><b>Cuadro 4.</b> Comparación de los modelos base. CV = validación cruzada estratificada 5×3 (media ± desviación). Test = 80 pacientes reservados. F1, recall y exactitud se refieren a la clase ERC; en Brier, menor es mejor.</div>
+<p>La exactitud en prueba invita a una lectura engañosa: Random Forest y la regresión logística
+difieren en apenas 3,75 puntos porcentuales, pero el
+primero no falla en ningún paciente con ERC y la segunda deja escapar 3. Con 80 pacientes,
+cada error mueve la exactitud 1,25 puntos; por eso la comparación principal se hace sobre la
+validación cruzada y sobre el <i>recall</i>, no sobre la cifra global. La regresión logística es
+la más interpretable y su Brier es competitivo, pero su frontera lineal pierde casos limítrofes;
+la SVM calibrada queda en un punto intermedio; el bosque aleatorio captura interacciones entre
+creatinina, hemoglobina y densidad urinaria y es el más estable.</p>
+
+<p>El mensaje metodológico es que <b>un modelo simple y bien validado puede ser suficiente</b>, y
+que la elección debe considerar interpretabilidad, calibración y costo, no solo la exactitud. En
+este dataset la diferencia práctica entre los tres es menor que la incertidumbre de la partición:
+elegir un modelo por una centésima de F1 sería sobreajustar la selección al conjunto de prueba.</p>
+<figure><img src="../results/figures/fig_modelos.png" alt="Figura 4"><figcaption><b>Figura 4.</b> F1, recall y AUC medios con su desviación entre pliegues. Las barras de error muestran que la ventaja entre modelos es menor que la variabilidad de algunos pliegues.</figcaption></figure><figure><img src="../results/figures/fig_roc_pr.png" alt="Figura 5" class="mid"><figcaption><b>Figura 5.</b> Curvas ROC y precisión-recall en el conjunto de prueba. Con positivos frecuentes ambas curvas son informativas; la curva PR es más sensible al desempeño sobre la clase ERC.</figcaption></figure>
+<h3 class="sub"><span class="num">4.2</span>Selección de variables con el algoritmo genético</h3>
+<p>El AG evaluó 254 subconjuntos (con 58 reutilizaciones por
+caché) en 267,3 s y redujo el espacio de 24 a <b>7 variables</b>. La
+aptitud penalizada final fue 0,9985 y el F1 sin penalización fue
+1,0000. La Figura 6 muestra la convergencia: el mejor individuo sube
+en las primeras generaciones y la media lo sigue de cerca, mientras la diversidad decae desde
+0,49 hasta 0,24, señal de que la población se concentra sin colapsar. En la población final las
+variables más frecuentes fueron Hemoglobina (100 %), Diabetes mellitus (100 %), Creatinina sérica (96 %), Densidad específica de la orina (96 %), Hipertensión arterial (96 %).</p>
+
+<p>El subconjunto seleccionado fue: <span class="small">Glucosa sanguínea aleatoria (mg/dL), Hemoglobina (g/dL), Densidad específica de la orina, Hipertensión arterial, Diabetes mellitus, Apetito, Anemia</span>
+(2 numéricas, 1 ordinal
+y 4 binarias; analíticas y demográficas, ordinales de orina, comorbilidad y síntomas).
+La lectura clínica es doble. Por un lado, el AG conservó la hemoglobina, la glucosa sanguínea y
+la densidad urinaria, tres marcadores con relación directa con la ERC, además de hipertensión,
+diabetes, apetito y anemia, que describen el contexto del paciente. Por otro, <b>descartó la
+creatinina sérica</b>, que es precisamente el marcador que un nefrólogo consideraría
+imprescindible. No es un error del AG: con esta muestra, la hemoglobina, la glucosa y la densidad
+urinaria bastan para separar las clases y la penalización por parsimonia favorece el subconjunto
+más pequeño con F1 máximo. Es un ejemplo
+nítido de que <b>el óptimo estadístico no coincide con el óptimo clínico</b>, y es la razón
+principal por la que el módulo difuso recibe la creatinina directamente, sin pasar por el modelo.
+El sistema no depende de que el AG acierte en términos clínicos: lo corrige en la capa de
+conocimiento.</p>
+
+<p>Conviene separar dos cifras que suelen confundirse. El F1 interno del AG
+(1,0000) procede de una sola validación de 5 pliegues con un bosque de 110
+árboles; la reevaluación posterior usa 5×3 pliegues y 400 árboles, por lo que su valor
+(0,9976) es más conservador y más fiable. Esa diferencia de
+0,24 puntos es un recordatorio de que la
+función de aptitud es una aproximación ruidosa, no una promesa.</p>
+<figure><img src="../results/figures/fig_ga.png" alt="Figura 6"><figcaption><b>Figura 6.</b> Algoritmo genético. (a) Convergencia: mejor aptitud y media poblacional por generación. (b) Frecuencia de selección de cada variable en la población final; una frecuencia alta indica que el AG la considera útil en distintas combinaciones.</figcaption></figure><table><thead><tr><th style="width:26%">Configuración</th><th class="c">Variables</th><th class="c">F1 CV</th><th class="c">Recall CV</th><th class="c">AUC CV</th><th class="c">F1 test</th><th class="c">Recall test</th></tr></thead><tbody><tr><td><b>Random Forest</b> · línea base</td><td class="c">24</td><td class="c">0,993 ± 0,010</td><td class="c">0,998 ± 0,006</td><td class="c">0,999 ± 0,002</td><td class="c strong">100,0 %</td><td class="c">100,0</td></tr><tr><td><b>Random Forest</b> · con AG</td><td class="c strong">7</td><td class="c">0,998 ± 0,007</td><td class="c">1,000 ± 0,000</td><td class="c">1,000 ± 0,000</td><td class="c strong">98,0 %</td><td class="c">96,0</td></tr></tbody></table><div class="caption"><b>Cuadro 5.</b> Línea base (todas las variables) frente al modelo con el subconjunto seleccionado por el AG. La validación cruzada mejoró con el AG; en prueba, el F1 bajó de 100,0 % a 98,0 %, con 17 variables menos.</div>
+<p>La comparación del Cuadro 5 es el resultado central del módulo 3. El AG
+mejoró el F1 de validación cruzada de 0,9926 a 0,9976 mientras eliminaba
+17 de 24 variables, pero en el conjunto de prueba el F1 pasó de 100,0 % a
+98,0 %: la ganancia en CV no se tradujo en una ganancia en prueba. Con 80 pacientes, dos falsos
+negativos bastan para producir esa diferencia, y el resultado honesto es que <b>el AG reduce el
+costo de recolección sin demostrar una mejora significativa en generalización</b>. Presentarlo de
+otro modo sería seleccionar la métrica que conviene.</p>
+<figure><img src="../results/figures/fig_importancia.png" alt="Figura 7" class="mid"><figcaption><b>Figura 7.</b> Importancia relativa de las variables del modelo final. Hemoglobina (g/dL) concentra 41 % de la señal, seguida de Densidad específica de la orina (25 %) y Hipertensión arterial (14 %), en concordancia con la fisiopatología de la ERC: la anemia y la pérdida de capacidad de concentración urinaria acompañan al daño renal.</figcaption></figure>
+<h3 class="sub"><span class="num">4.3</span>Matrices de confusión y tipo de errores</h3>
+<p>La Figura 8 compara la línea base y el modelo con AG en el conjunto de prueba. El
+modelo con AG obtuvo una exactitud de 97,5 % y un F1 de 98,0 %; el <i>recall</i> de ERC fue
+96,0 %, con 2 falsos negativos y 0 falsos positivos sobre 80 pacientes. Los
+dos errores son pacientes con ERC que el modelo envió a seguimiento; ambos se analizan en la
+Sección 4.5. El resultado debe leerse con cautela: con 80 pacientes, un solo error mueve la
+exactitud 1,25 puntos y el F1 varios puntos. La validación cruzada, más estable, es la referencia
+principal para comparar modelos.</p>
+<figure><img src="../results/figures/fig_matrices.png" alt="Figura 8" class="mid"><figcaption><b>Figura 8.</b> Matrices de confusión en prueba: línea base (izquierda) y modelo con variables seleccionadas por el AG (derecha). Los falsos negativos de ERC son el error más costoso en este dominio.</figcaption></figure>
+<p>El análisis por clase es más informativo que la matriz agregada. Los errores del modelo final
+se concentran en pacientes con ERC y valores limítrofes, donde el modelo duda; el AG no “inventa”
+información, sino que al eliminar variables ruidosas reduce la varianza de la frontera. Aun así,
+la matriz debe complementarse con la calibración y con la capa difusa, porque una probabilidad de
+0,51 y otra de 0,95 se tratan igual si solo se mira la etiqueta, pero no deberían producir la
+misma conducta clínica.</p>
+
+<h3 class="sub"><span class="num">4.4</span>Comportamiento del módulo difuso</h3>
+<p>La Figura 9 muestra las funciones de membresía y la Figura 10 la
+superficie de decisión para dos niveles de hemoglobina. La superficie es monótona creciente en
+probabilidad y creatinina: a mayor evidencia del modelo o peor función renal, mayor prioridad. La
+hemoglobina desplaza la superficie: para un mismo valor de probabilidad y creatinina, la anemia
+aumenta la prioridad. Esa monotonía es una prueba de sensatez del diseño, no una validación
+clínica; las pruebas unitarias del repositorio la verifican numéricamente.</p>
+<figure><img src="../results/figures/fig_membresias.png" alt="Figura 9"><figcaption><b>Figura 9.</b> Funciones de membresía de las tres entradas y de la prioridad de salida. Las transiciones suaves evitan que un pequeño cambio en creatinina produzca un salto brusco de conducta.</figcaption></figure><figure><img src="../results/figures/fig_superficie.png" alt="Figura 10" class="mid"><figcaption><b>Figura 10.</b> Superficie de prioridad en función de la probabilidad del modelo y la creatinina, para hemoglobina de 10 g/dL (izquierda) y 14 g/dL (derecha). La anemia eleva la superficie completa.</figcaption></figure>
+<p>El aporte del módulo difuso no puede medirse solo con los casos del conjunto de prueba, porque
+el modelo final es casi perfecto y deja pocos errores que corregir. De los 2 falsos negativos,
+<b>1 fue reclasificado de prioridad baja a media</b> gracias a una creatinina de
+2,2 mg/dL que el modelo había subestimado. El otro paciente no presentaba alteraciones de
+laboratorio —creatinina de 1,0 mg/dL y hemoglobina ausente—, de modo que ninguna regla clínica
+podía rescatarlo: la capa de conocimiento no sustituye la información que falta. Ese caso quedó
+marcado en <b>zona gris</b> (p = 0,44), que es exactamente el comportamiento deseado: cuando el
+modelo duda y el laboratorio no confirma, el sistema pide confirmación en lugar de decidir.</p>
+
+<p>Para verificar el mecanismo de corrección sin depender de los aciertos del modelo se diseñó un
+<b>banco de escenarios contrafactuales</b> (Cuadro 6): seis combinaciones clínicas
+que incluyen un modelo que subestima el riesgo y un modelo que lo sobreestima. Los 6 de
+6 escenarios produjeron la categoría esperada. El caso «modelo subestima» es el más
+ilustrativo: con una probabilidad de 0,08 y una creatinina de 5,1 mg/dL, la prioridad resultante
+fue 80,4/100
+(alta), frente a una probabilidad que habría enviado al paciente a seguimiento. El caso «modelo
+alarmado» muestra la cara opuesta: con p = 0,94 pero laboratorio normal, la prioridad quedó en
+50,0/100
+(media), sin derivación urgente.</p>
+<table><thead><tr><th style="width:24%">Escenario</th><th class="c">P(ML)</th><th class="c">Creat.</th><th class="c">Hemo.</th><th class="c">Prioridad</th><th class="c">Categoría</th><th class="c">¿Esperado?</th><th>Lectura</th></tr></thead><tbody><tr><td>ERC avanzada evidente</td><td class="c">93,0</td><td class="c">4,2</td><td class="c">9,4</td><td class="c strong">80,5</td><td class="c">alta</td><td class="c">sí</td><td class="small">Coinciden modelo y laboratorio: derivación prioritaria.</td></tr><tr><td>Modelo subestima, laboratorio alerta</td><td class="c">8,0</td><td class="c">5,1</td><td class="c">8,8</td><td class="c strong">80,4</td><td class="c">alta</td><td class="c">sí</td><td class="small">El conocimiento clínico corrige un falso negativo del modelo.</td></tr><tr><td>Modelo alarmado, laboratorio normal</td><td class="c">94,0</td><td class="c">0,9</td><td class="c">14,1</td><td class="c strong">50,0</td><td class="c">media</td><td class="c">sí</td><td class="small">No se deriva de urgencia sin confirmación: posible falso positivo.</td></tr><tr><td>Zona gris con creatinina límite</td><td class="c">50,0</td><td class="c">1,5</td><td class="c">12,6</td><td class="c strong">50,0</td><td class="c">media</td><td class="c">sí</td><td class="small">La incertidumbre se comunica y se pide confirmación.</td></tr><tr><td>Anemia sin azoados elevados</td><td class="c">32,0</td><td class="c">0,9</td><td class="c">9,6</td><td class="c strong">50,0</td><td class="c">media</td><td class="c">sí</td><td class="small">La hemoglobina baja eleva la prioridad aunque el modelo dude.</td></tr><tr><td>Paciente sin hallazgos</td><td class="c">3,0</td><td class="c">0,8</td><td class="c">14,8</td><td class="c strong">19,2</td><td class="c">baja</td><td class="c">sí</td><td class="small">Seguimiento en atención primaria, sin sobrecargar nefrología.</td></tr></tbody></table><div class="caption"><b>Cuadro 6.</b> Banco de escenarios contrafactuales del módulo difuso. No son pacientes reales: son pruebas de caja blanca del conocimiento codificado, con la categoría esperada fijada antes de ejecutar el motor.</div><div class="tbl-note">Creat. en mg/dL, Hemo. en g/dL. «¿Esperado?» indica si la categoría obtenida coincide con la fijada a priori.</div>
+<h3 class="sub"><span class="num">4.5</span>Integración de extremo a extremo: casos representativos</h3>
+<p>El Cuadro 7 muestra 8 casos del conjunto de prueba elegidos por criterios
+clínicos, no por conveniencia: el positivo más claro, el negativo más claro, el paciente más
+cercano al umbral, la peor función renal, la anemia más severa, el registro más incompleto y los
+extremos de cada clase. La columna «Prioridad» es la salida difusa; «Conducta» es la
+recomendación operativa; «Gris» indica incertidumbre del modelo.</p>
+<table><thead><tr><th class="c">Pac.</th><th class="c">Real</th><th class="c">Edad</th><th class="c">Creat.</th><th class="c">Hemo.</th><th class="c">P(ERC)</th><th class="c">Prior.</th><th class="c">Cat.</th><th class="c">Alerta</th><th class="c">Gris</th><th>Conducta</th></tr></thead><tbody><tr><td class="c">204</td><td class="c">ERC</td><td class="c">65</td><td class="c">13,50</td><td class="c">8,8</td><td class="c">100,0</td><td class="c strong">81,0</td><td class="c">alta</td><td class="c">sí</td><td class="c">—</td><td>Derivación nefrológica prioritaria</td></tr><tr><td class="c">270</td><td class="c">No ERC</td><td class="c">23</td><td class="c">1,10</td><td class="c">14,3</td><td class="c">0,1</td><td class="c strong">22,7</td><td class="c">baja</td><td class="c">—</td><td class="c">—</td><td>Seguimiento en atención primaria</td></tr><tr><td class="c">186</td><td class="c">ERC</td><td class="c">8</td><td class="c">1,00</td><td class="c">—</td><td class="c">43,6</td><td class="c strong">19,9</td><td class="c">baja</td><td class="c">—</td><td class="c">sí</td><td>Seguimiento en atención primaria</td></tr><tr><td class="c">61</td><td class="c">ERC</td><td class="c">67</td><td class="c">32,00</td><td class="c">—</td><td class="c">98,9</td><td class="c strong">80,1</td><td class="c">alta</td><td class="c">sí</td><td class="c">—</td><td>Derivación nefrológica prioritaria</td></tr><tr><td class="c">197</td><td class="c">ERC</td><td class="c">57</td><td class="c">9,30</td><td class="c">6,8</td><td class="c">100,0</td><td class="c strong">81,0</td><td class="c">alta</td><td class="c">sí</td><td class="c">—</td><td>Derivación nefrológica prioritaria</td></tr><tr><td class="c">85</td><td class="c">ERC</td><td class="c">70</td><td class="c">1,50</td><td class="c">9,9</td><td class="c">100,0</td><td class="c strong">79,5</td><td class="c">alta</td><td class="c">sí</td><td class="c">—</td><td>Derivación nefrológica prioritaria</td></tr><tr><td class="c">224</td><td class="c">ERC</td><td class="c">34</td><td class="c">2,20</td><td class="c">—</td><td class="c">27,4</td><td class="c strong">50,0</td><td class="c">media</td><td class="c">sí</td><td class="c">—</td><td>Consulta nefrológica no urgente</td></tr><tr><td class="c">324</td><td class="c">No ERC</td><td class="c">40</td><td class="c">0,70</td><td class="c">—</td><td class="c">30,0</td><td class="c strong">21,3</td><td class="c">baja</td><td class="c">—</td><td class="c">—</td><td>Seguimiento en atención primaria</td></tr></tbody></table><div class="caption"><b>Cuadro 7.</b> Casos representativos del conjunto de prueba. Creat. en mg/dL; Hemo. en g/dL; P(ERC) es la probabilidad del modelo; Prior. es la salida difusa (0–100); Alerta indica que se activó al menos un umbral de laboratorio.</div><div class="tbl-note">«—» indica un valor ausente en el archivo original; el pipeline lo imputa para el modelo y el motor difuso recibe el valor imputado.</div><figure><img src="../results/figures/fig_decisiones.png" alt="Figura 11" class="mid"><figcaption><b>Figura 11.</b> Probabilidad del modelo frente a prioridad difusa para los casos de demostración. La banda gris marca la zona de incertidumbre (0,40–0,60). Los puntos por encima de la diagonal son casos en los que el conocimiento clínico escala la prioridad.</figcaption></figure>
+<p>Dos casos merecen comentario. El paciente 61 tiene una creatinina de 32 mg/dL —un valor
+extremo pero real en el dataset— y el modelo le asigna 0,99; la prioridad es 80,1 y la conducta,
+derivación prioritaria. El paciente 186 tiene ERC confirmada, pero el modelo le asigna 0,44 y sus
+únicos datos son creatinina de 1,0 mg/dL y hemoglobina ausente: la prioridad es 19,9 (baja) y
+queda en zona gris. Es un falso negativo que el sistema <b>no</b> corrige, y decirlo forma parte
+del resultado. El paciente 224, en cambio, tenía creatinina de 2,2 mg/dL y el modelo le asignaba
+0,27; la capa difusa lo subió de baja a media. La comparación entre ambos muestra el límite y el
+valor del enfoque: el conocimiento experto corrige cuando hay evidencia de laboratorio, y cuando
+no la hay el sistema solo puede señalar la incertidumbre.</p>
+
+<p>El resumen sobre los 80 pacientes de prueba muestra
+<b>42</b> casos en prioridad alta,
+<b>7</b> en media y <b>31</b> en
+baja. La prioridad media fue 74,7 para los pacientes con
+ERC y 21,0 para los sanos, con un AUC de
+0,9927 frente a 0,9993 del modelo. La prioridad ordena
+ligeramente peor que la probabilidad —pierde capacidad de discriminación al saturarse en los
+extremos— pero gana en utilidad operativa: 1 paciente en zona gris, confianza media de
+96,6 % y una conducta explícita para cada categoría. La correlación de Spearman entre
+probabilidad y prioridad fue 0,842, lo que confirma que el módulo
+difuso no es un simple umbral disfrazado.</p>
+
+<h3 class="sub"><span class="num">4.6</span>Discusión, validez y consideraciones éticas</h3>
+<p>El resultado casi perfecto debe interpretarse con humildad. El dataset es pequeño, proviene de
+una sola institución y muchas de sus variables —creatinina, albúmina, densidad urinaria,
+hemoglobina— son consecuencias o manifestaciones de la ERC. El modelo no “descubre” la enfermedad
+desde cero: aprende a reconocer un patrón clínico ya definido. Eso es útil para tamizaje, pero
+infla las métricas y limita la comparación con estudios que predicen progresión o estadio. La
+selección de variables por AG, además, se optimizó sobre el mismo conjunto de entrenamiento; con
+400 pacientes, el riesgo de sobreajuste al CV es apreciable y la evaluación externa sigue
+pendiente.</p>
+
+<p>También hay riesgos de equidad. El dataset no incluye sexo, etnia ni variables socioeconómicas,
+y proviene de India en 2015. Un modelo entrenado allí puede no transferirse a la población
+cubana. La ausencia de esas variables no elimina el sesgo: lo vuelve invisible. Un sistema de
+apoyo a la decisión debe auditarse por subgrupos antes de desplegarse y debe permitir que el
+clínico corrija o ignore la recomendación sin fricción.</p>
+
+<p>La ética de la incertidumbre es central. El sistema no dice «tiene ERC» ni «no tiene ERC»: dice
+«prioridad alta», «zona gris», «repita la analítica». Esa elección de lenguaje es deliberada.
+Presentar una probabilidad de 0,55 como una certeza sería un error de diseño, aunque el número sea
+matemáticamente correcto. La transparencia sobre las reglas, los umbrales y los datos usados es
+parte de la calidad del sistema, no un anexo.</p>
+
+<h2 class="sec">5. Conclusiones</h2>
+<p>El sistema desarrollado cumple los tres módulos y, sobre todo, los integra. El módulo de
+aprendizaje automático comparó tres familias de modelos con el mismo preprocesamiento y una
+validación rigurosa; el mejor modelo base fue <b>Random Forest</b> (0,9926 de F1 en CV). El
+algoritmo genético redujo el conjunto de 24 a <b>7</b> variables y el modelo final con
+AG alcanzó <b>98,0 %</b> de F1 en prueba, con un AUC de 1,0000 y un Brier de 0,015. El
+módulo difuso convirtió esa probabilidad en una prioridad clínica graduada, con alertas y una
+conducta concreta. La integración no fue una suma de partes: el AG define la entrada del modelo,
+el modelo alimenta al difuso y el difuso añade conocimiento que el modelo no tiene.</p>
+
+<p>La pregunta de reflexión del curso merece una respuesta directa. <b>¿Por qué es insuficiente
+confiar únicamente en la exactitud de un modelo en decisiones críticas?</b> Porque la exactitud es
+un promedio que trata todos los errores como iguales y oculta tres cosas: el desbalance, el costo
+asimétrico y la incertidumbre. En este trabajo, la regresión logística alcanzó 96,25 % de
+exactitud y aun así dejó sin detectar a 3 de 50 pacientes con ERC; el bosque aleatorio con
+todas las variables acertó las 80 pruebas, pero el subconjunto del AG cometió 2 falsos
+negativos. Una exactitud del 100 % en 80 pacientes no garantiza generalización, y una probabilidad
+de 0,44 no es una probabilidad de 0,04 aunque ambas se conviertan en «no ERC» con un umbral de
+0,5.</p>
+
+<p>La integración con un módulo de conocimiento o incertidumbre no “arregla” el modelo: añade una
+capa de control que interpreta la salida, la confronta con evidencia independiente, hace
+explícitas las reglas y permite que el experto priorice. En este proyecto esa capa es el sistema
+difuso; en otros dominios podría ser un sistema experto, una matriz de costos o un mecanismo de
+abstención. Lo importante es que la decisión final no sea un número único sin contexto. El sistema
+demostró además que el óptimo estadístico y el óptimo clínico pueden divergir: el AG descartó la
+creatinina y el módulo difuso la recuperó. Esa división de responsabilidades —el modelo optimiza
+la predicción, el conocimiento impone las restricciones clínicas— es la lección de diseño más
+transferible del trabajo.</p>
+
+<p>Como trabajo futuro se propone: validar el sistema en una cohorte externa; analizar la
+calibración con curvas de fiabilidad y recalibración isotónica; incorporar variables
+socioeconómicas y de seguimiento longitudinal; comparar el AG con métodos embebidos como Lazo o
+importancia por permutación; y evaluar la aceptación del sistema por profesionales de la salud
+mediante un estudio cualitativo. También sería valioso medir el impacto clínico —tiempo hasta la
+derivación, adherencia, carga de trabajo— y no solo el desempeño estadístico. Un sistema de apoyo
+a la decisión se juzga por las decisiones que mejora, no solo por las métricas que reporta.</p>
+
+<h2 class="sec">Declaración de uso de IA generativa</h2>
+<p>Se utilizó un asistente de IA (OpenCode) como apoyo para depuración, generación de código
+repetitivo y sugerencias de redacción. El autor revisó y validó todos los resultados numéricos, la
+interpretación clínica y las decisiones de diseño, y asume la responsabilidad total sobre el
+contenido. Las referencias y el dataset son públicos y se citan en el texto. Ningún dato de
+pacientes fue generado ni alterado por IA.</p>
+
+<h2 class="sec">Disponibilidad del código</h2>
+<p>El código completo, los datos y las instrucciones de reproducción están en
+<a href="https://github.com/Dennis970811/TC_Grupo401_Nefrologia">https://github.com/Dennis970811/TC_Grupo401_Nefrologia</a>. La estructura incluye <span class="small">src/tc_system</span>
+(módulos), <span class="small">scripts/run_pipeline.py</span> (reproducción),
+<span class="small">tests/</span> (pruebas unitarias) y <span class="small">results/</span>
+(métricas y figuras). La semilla global es 42 y las dependencias están en
+<span class="small">requirements.txt</span>.</p>
+
+<h2 class="sec">Referencias</h2>
+<div class="refs">
+<p>Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. <i>Monthly Weather Review, 78</i>(1), 1–3.</p>
+<p>Géron, A. (2019). <i>Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow</i> (2.ª ed.). O'Reilly Media.</p>
+<p>Goldberg, D. E. (1989). <i>Genetic Algorithms in Search, Optimization, and Machine Learning</i>. Addison-Wesley.</p>
+<p>Holland, J. H. (1975). <i>Adaptation in Natural and Artificial Systems</i>. University of Michigan Press.</p>
+<p>KDIGO. (2024). KDIGO 2024 clinical practice guideline for the evaluation and management of chronic kidney disease. <i>Kidney International, 105</i>(4S), S117–S314.</p>
+<p>Mamdani, E. H., y Assilian, S. (1975). An experiment in linguistic synthesis with a fuzzy logic controller. <i>International Journal of Man-Machine Studies, 7</i>(1), 1–13.</p>
+<p>Pedregosa, F., Varoquaux, G., Gramfort, A., et al. (2011). Scikit-learn: Machine learning in Python. <i>Journal of Machine Learning Research, 12</i>, 2825–2830.</p>
+<p>Rubini, L. J., y Eswaran, P. (2015). <i>Chronic Kidney Disease Dataset</i>. UCI Machine Learning Repository. https://archive.ics.uci.edu/dataset/336/chronic+kidney+disease</p>
+<p>Russell, S., y Norvig, P. (2020). <i>Artificial Intelligence: A Modern Approach</i> (4.ª ed.). Pearson.</p>
+<p>Saito, T., y Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. <i>PLoS ONE, 10</i>(3), e0118432.</p>
+<p>Zadeh, L. A. (1965). Fuzzy sets. <i>Information and Control, 8</i>(3), 338–353.</p>
+</div>
+
+<h2 class="sec">Anexo A. Diccionario de variables y valores faltantes</h2>
+<p>El Cuadro 8 documenta las 24 variables predictoras: tipo (N = numérica,
+O = ordinal, B = binaria), celdas faltantes en el archivo original y presencia en el subconjunto
+final del AG. Los nombres cortos del ARFF aparecen en el Cuadro 1 y en el código.</p>
+<table class="compact"><thead><tr><th style="width:31%">Variable</th><th class="c" style="width:4%">Tipo</th><th class="c" style="width:11%">Faltantes</th><th class="c" style="width:6%">AG</th><th class="sep"></th><th style="width:31%">Variable</th><th class="c" style="width:4%">Tipo</th><th class="c" style="width:11%">Faltantes</th><th class="c" style="width:6%">AG</th></tr></thead><tbody><tr><td>Edad (años)</td><td class="c">N</td><td class="c">9 (2,2 %)</td><td class="c">—</td><td class="sep"></td><td>Albúmina en orina (0-5)</td><td class="c">O</td><td class="c">46 (11,5 %)</td><td class="c">—</td></tr><tr><td>Presión arterial (mm Hg)</td><td class="c">N</td><td class="c">12 (3,0 %)</td><td class="c">—</td><td class="sep"></td><td>Azúcar en orina (0-5)</td><td class="c">O</td><td class="c">49 (12,2 %)</td><td class="c">—</td></tr><tr><td>Glucosa sanguínea aleatoria (mg/dL)</td><td class="c">N</td><td class="c">44 (11,0 %)</td><td class="c">sí</td><td class="sep"></td><td>Glóbulos rojos (normal/anormal)</td><td class="c">B</td><td class="c">152 (38,0 %)</td><td class="c">—</td></tr><tr><td>Urea sanguínea (mg/dL)</td><td class="c">N</td><td class="c">19 (4,8 %)</td><td class="c">—</td><td class="sep"></td><td>Células pus (normal/anormal)</td><td class="c">B</td><td class="c">65 (16,2 %)</td><td class="c">—</td></tr><tr><td>Creatinina sérica (mg/dL)</td><td class="c">N</td><td class="c">17 (4,2 %)</td><td class="c">—</td><td class="sep"></td><td>Grumos de células pus (presente/ausente)</td><td class="c">B</td><td class="c">4 (1,0 %)</td><td class="c">—</td></tr><tr><td>Sodio sérico (mEq/L)</td><td class="c">N</td><td class="c">87 (21,8 %)</td><td class="c">—</td><td class="sep"></td><td>Bacterias (presente/ausente)</td><td class="c">B</td><td class="c">4 (1,0 %)</td><td class="c">—</td></tr><tr><td>Potasio sérico (mEq/L)</td><td class="c">N</td><td class="c">88 (22,0 %)</td><td class="c">—</td><td class="sep"></td><td>Hipertensión arterial</td><td class="c">B</td><td class="c">2 (0,5 %)</td><td class="c">sí</td></tr><tr><td>Hemoglobina (g/dL)</td><td class="c">N</td><td class="c">52 (13,0 %)</td><td class="c">sí</td><td class="sep"></td><td>Diabetes mellitus</td><td class="c">B</td><td class="c">2 (0,5 %)</td><td class="c">sí</td></tr><tr><td>Hematocrito (%)</td><td class="c">N</td><td class="c">71 (17,8 %)</td><td class="c">—</td><td class="sep"></td><td>Enfermedad arterial coronaria</td><td class="c">B</td><td class="c">2 (0,5 %)</td><td class="c">—</td></tr><tr><td>Leucocitos (células/µL)</td><td class="c">N</td><td class="c">106 (26,5 %)</td><td class="c">—</td><td class="sep"></td><td>Apetito</td><td class="c">B</td><td class="c">1 (0,2 %)</td><td class="c">sí</td></tr><tr><td>Glóbulos rojos (millones/µL)</td><td class="c">N</td><td class="c">131 (32,8 %)</td><td class="c">—</td><td class="sep"></td><td>Edema periférico</td><td class="c">B</td><td class="c">1 (0,2 %)</td><td class="c">—</td></tr><tr><td>Densidad específica de la orina</td><td class="c">O</td><td class="c">47 (11,8 %)</td><td class="c">sí</td><td class="sep"></td><td>Anemia</td><td class="c">B</td><td class="c">1 (0,2 %)</td><td class="c">sí</td></tr></tbody></table><div class="caption"><b>Cuadro 8.</b> Diccionario de variables. «Faltantes» cuenta las celdas vacías sobre 400 pacientes; «AG» indica si la variable pertenece al subconjunto de 7 que usa el modelo final.</div><div class="tbl-note">Reproducción: <span class="small">python scripts/run_pipeline.py</span> (completo, ~5 min) o <span class="small">--fast</span>; pruebas: <span class="small">python -m unittest discover -s tests -v</span>.</div></body></html>

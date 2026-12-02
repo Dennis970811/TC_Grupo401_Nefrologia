@@ -1,0 +1,13 @@
+{
+  "variables": [
+    "bgr",
+    "hemo",
+    "sg",
+    "htn",
+    "dm",
+    "appet",
+    "ane"
+  ],
+  "modelo": "Random Forest",
+  "mejor_modelo_base": "Random Forest"
+}
